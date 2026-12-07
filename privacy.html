@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sawaari: privacy policy</title>
+<meta name="description" content="What the Sawaari iPhone app keeps on your iPhone, what leaves it and when, and how to delete it.">
+<link rel="canonical" href="https://duckieeeduck.github.io/sawaari/privacy.html">
+<style>
+:root{--bg:#ffffff;--text:#1a1a1a;--muted:#4a4a4a;--link:#0b57d0;--line:#c9c9c9;--panel:#f4f5f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#f2f2f2;--muted:#b5b5b5;--link:#8ab4f8;--line:#3a3a3a;--panel:#1c1c1e}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--text);padding:.5rem 1rem}
+.skip:focus{left:0;z-index:10}
+header,main,footer{max-width:42rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:1.25rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
+a{color:var(--link)}
+a:focus-visible,.scroll:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 .5rem}
+h2{font-size:1.4rem;line-height:1.3;margin:2.25rem 0 .5rem}
+p,ul,ol{margin:.75rem 0}
+li{margin:.4rem 0}
+.muted{color:var(--muted)}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:.5rem;padding:.75rem 1rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:36rem;font-size:.95rem;line-height:1.5}
+caption{text-align:left;color:var(--muted);padding:.25rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+code{font:.95em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav aria-label="Pages">
+<ul>
+<li><a href="./">Support</a></li>
+<li><a href="privacy.html" aria-current="page">Privacy policy</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1>Sawaari privacy policy</h1>
+<p class="muted">Last updated: 7 December 2026</p>
+<p>Sawaari is an iPhone app that plans trips on the Delhi NCR metro. It has no server of its own, no account, and no advertising or analytics code. This page says what the app keeps on your iPhone, what leaves it and when, and how to delete it.</p>
+<p class="note">Sawaari is independent and not affiliated with DMRC, NCRTC or any metro operator.</p>
+
+<h2>Who is responsible</h2>
+<p>Sawaari is made by Vikrant Chaudhary, an individual developer in India. Contact, and the address for questions and complaints: <a href="mailto:vikrantchaudhary.work@gmail.com">vikrantchaudhary.work@gmail.com</a>.</p>
+
+<h2>What stays on your iPhone</h2>
+<p>Sawaari plans trips, shows maps, fares and train times, and keeps your tickets without a network. These things are stored on your iPhone only:</p>
+<ul>
+<li><strong>Tickets and metro cards.</strong> The ticket QR codes you save, with the holder's name and the route when the ticket shows them. The metro cards you add: a Delhi Metro smart card's number as you typed it, for a bank (NCMC) card only the last 4 digits, and the card's chip ID only if you hold the card to your iPhone and tap Read the card's chip. You can also enter a balance, and the app keeps a dated history. Reading a card never writes to it. Tickets stay until you delete them; in Settings you can have them removed 90 days after they expire.</li>
+<li><strong>Saved places</strong> (Home, Work, others) and your <strong>recent stations</strong>.</li>
+<li><strong>Your details for ticket websites</strong> (name, mobile number, email address, UPI ID), if you save them. They are kept in the iPhone Keychain, on this device only. They go into a ticket website only when you tap a button, and only into the page's empty boxes that the page itself marks for them: <em>Fill my details</em> fills your name, mobile number and email, <em>Fill UPI ID</em> fills your UPI ID, and on DMRC's own card top-up page <em>Fill card and amount</em> fills the card number and amount you chose. A tap never fills a bank card number, CVV, expiry, OTP, PIN or password box and never presses a button for you. You choose the stations and pay on the site. The site receives what is in its boxes; Sawaari sends your details nowhere else.</li>
+<li><strong>A running trip.</strong> The stations, the times and your position while a trip you started is running. Your location is used on the iPhone to show nearby stations and to follow your train. It is never sent to Sawaari or to anyone by Sawaari. The Lock Screen and the Dynamic Island show your route; you can turn the station names off in Settings.</li>
+<li><strong>Metro data.</strong> The routes, fares, interchanges and notices built into the app, any update you download or import, and the station details you fetched from DMRC's website.</li>
+<li><strong>Settings</strong> such as language, theme and alerts.</li>
+</ul>
+<p>Tickets and places are kept in the app's private storage, which iOS protects while your iPhone is locked. They are part of the iPhone backups you make.</p>
+
+<h2>What leaves your iPhone, and when</h2>
+<p>Sawaari makes few network requests of its own, over HTTPS only. Each one is in this table.</p>
+<div class="scroll" role="region" aria-label="Network requests of the app" tabindex="0">
+<table>
+<caption>Hosts that Sawaari itself loads or asks</caption>
+<thead>
+<tr><th scope="col">Where</th><th scope="col">When</th><th scope="col">What is sent</th></tr>
+</thead>
+<tbody>
+<tr><td><code>itunes.apple.com</code>, then Apple's image servers (<code>mzstatic.com</code>)</td><td>When the Buy ticket or Recharge screen shows payment-app icons; again after 30 days</td><td>Your IP address, the app's user agent, and the App Store ID of each app shown. This needs no tap, and the session keeps no cookies or cache.</td></tr>
+<tr><td><code>raw.githubusercontent.com</code></td><td>Only when you tap Update metro data in Settings</td><td>A plain request for a data file: no account, no identifier, no cookies and no cache. GitHub sees your IP address. What comes back is a public data file (stations, fares, interchanges, notices) that the app checks against a signature before it uses it. Nothing about you is sent. Importing a file from Files sends nothing.</td></tr>
+<tr><td><code>delhimetrorail.com</code>, <code>backend.delhimetrorail.com</code>, <code>challenges.cloudflare.com</code></td><td>Only when you tap Update metro data in Settings</td><td>Your IP address and an anonymous short-lived session, kept nowhere. The app loads DMRC's home page in a hidden browser, with Cloudflare's check if DMRC's page shows it, and reads station details from DMRC's public journey-planner service. Everything else is blocked in that hidden page.</td></tr>
+<tr><td>Apple Maps</td><td>When the street map is on screen, while you type a place to search for, and when a station sheet or a trip's route shows street-level pictures (Look Around)</td><td>The area you are viewing, the text you type in place search, and for Look Around the coordinates of a station or of the walk between two stations, never your own position. Apple handles them.</td></tr>
+<tr><td><code>tripozo.com</code>, <code>confirmtkt.com</code>, <code>dmrcsmartcard.com</code></td><td>When you open that site from Buy ticket or Recharge metro card</td><td>Whatever you type or fill there (stations, name, mobile, email, UPI ID, payment details), cookies and device information. These sites are run by their owners under their own policies.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Tripozo, ConfirmTkt, DMRC, UPI apps and payment gateways are independent. Sawaari does not control how they handle your data.</p>
+<p><strong>Links that open outside Sawaari.</strong> When you tap a link to Apple Maps or Google Maps, a ride app, a payment app, a seller's app or website, or an official page named in the Visiting Delhi guide, iOS opens Safari or the other app, under its own privacy rules. What is sent is the link: station names or coordinates, or a payment link the ticket site produced.</p>
+
+<h2>Ticket websites in Sawaari's browser</h2>
+<p>Ticket websites open in a browser inside Sawaari. It keeps the site's cookies (for example a ConfirmTkt login) in a store that belongs to Sawaari and is separate from Safari, so you do not log in at every visit. Other website data is removed when you close the store. The whole store, logins included, is removed when you tap Sign out of ticket websites in Settings, when you erase all data, and automatically 30 days after your last visit. The browser blocks known advertising and analytics hosts, denies the page camera, motion and location, and has no address bar.</p>
+<p>To find a ticket, Sawaari looks for a QR code in a picture of the part of the page that is on screen, on your iPhone. Nothing of the page is sent to Sawaari or anyone else by this.</p>
+
+<h2>Permissions you can allow or refuse</h2>
+<ul>
+<li><strong>Location</strong>, while you use the app: nearby stations, and following a trip you started, with alerts before your change and your stop. During a trip it also runs in the background, and iOS shows its location indicator. Sawaari never sends your location anywhere.</li>
+<li><strong>Motion</strong>, during a trip you start: to notice that you are on a moving train, where there is no GPS. The readings stay on your iPhone.</li>
+<li><strong>Photos</strong>, only if you turn on Get tickets from screenshots: Sawaari looks at screenshots and images saved after you tap a ticket seller, to find the QR code. This happens on your iPhone and nothing is uploaded. After the ticket is saved, Sawaari can move that screenshot to Recently Deleted; iOS asks you first. Adding a ticket from the photo picker needs no permission.</li>
+<li><strong>NFC</strong>, when you tap Read the card's chip: the chip ID of a Delhi Metro card. Nothing is written to the card or sent anywhere.</li>
+<li><strong>Face ID</strong>, if you turn on Lock tickets with Face ID. iOS tells Sawaari only whether it matched.</li>
+</ul>
+
+<h2>Sharing a trip, and sync</h2>
+<p>Trip and ticket files you share (a <code>.sawaari</code> file, a link or QR pictures) go where you send them, through the share sheet. They contain the ticket codes you chose to include. Share them only with people you trust.</p>
+<p>Sync is off until you pick a folder in iCloud Drive. When it is on, Sawaari keeps one file, Sawaari Sync.json, in that folder. It holds your tickets with their QR codes, your metro cards (name, colour, balance, history and the last 4 digits; a Delhi Metro card's 11-digit number in full) and your saved places. Anyone who can open that folder can use the tickets. Your iCloud account, not Sawaari, stores it.</p>
+
+<h2>No tracking</h2>
+<p>Sawaari does not track you across apps or websites, shows no advertising, and sends no identifier for your device or for you anywhere.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+<li>Turn a feature off in Settings: location for trips, or ticket screenshot detection.</li>
+<li><strong>Sign out of ticket websites</strong> removes the browser's logins and data.</li>
+<li><strong>Use built-in data</strong> (Settings, Data) removes a downloaded data pack, and the data built into the app is used again. <strong>Undo last update</strong> brings back the pack before it.</li>
+<li><strong>Erase all Sawaari data</strong> removes your tickets, cards, saved places, your details, website logins and cookies, the trip in progress, recent stations, downloaded metro data and the station details from DMRC. It cannot be undone.</li>
+<li>Deleting the app removes its storage. Your saved details in the Keychain can outlive an uninstall on iOS, so Sawaari removes them the first time a fresh install opens.</li>
+<li>If you turned on sync, delete Sawaari Sync.json in the iCloud Drive folder you chose.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Sawaari is not directed at children and collects no personal data from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top changes. The app does not collect new kinds of data without an update to this page.</p>
+
+<h2>Your rights and complaints</h2>
+<p>Under India's Digital Personal Data Protection Act 2023 you can ask what is held about you and ask for it to be erased. Sawaari holds no personal data about you on any server; the controls above remove what is on your iPhone. For any concern write to <a href="mailto:vikrantchaudhary.work@gmail.com">vikrantchaudhary.work@gmail.com</a>.</p>
+</main>
+<footer>
+<p>Made by Vikrant Chaudhary. <a href="./">Support</a></p>
+</footer>
+</body>
+</html>

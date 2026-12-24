@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Sawaari route</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#ffffff;--text:#1a1a1a;--muted:#4a4a4a;--link:#0b57d0;--on:#ffffff;--line:#c9c9c9}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#f2f2f2;--muted:#b5b5b5;--link:#8ab4f8;--on:#121212;--line:#3a3a3a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:28rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;overflow-wrap:anywhere}
+h1 span{display:block}
+p{margin:.5rem 0;color:var(--muted)}
+a.button{display:block;min-height:3rem;margin-top:1rem;padding:.75rem 1rem;border-radius:.75rem;border:2px solid var(--link);text-align:center;font-weight:600;text-decoration:none;color:var(--link)}
+a.button.main{background:var(--link);color:var(--on)}
+a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1 id="route"><span id="from">Sawaari</span><span id="to" hidden></span></h1>
+<p id="when" hidden></p>
+<p id="bad" hidden>This link has no route.</p>
+<noscript><p>Turn on JavaScript to see the route.</p></noscript>
+<a id="open" class="button main" href="sawaari://plan" hidden>Open in Sawaari</a>
+<a id="store" class="button" hidden>App Store</a>
+</main>
+<script>
+"use strict";
+// Reads the route after "#". The format is MetroCore SharedRouteLink's; change both together.
+// Nothing is sent or stored: the page makes no request of its own.
+// The App Store number of Sawaari. Empty until the app is listed: the button stays hidden.
+var APP_STORE_ID = "";
+var MAX = 200;
+
+function clean(name) {
+  return name.replace(/[\u0000-\u001F\u007F-\u009F\u061C\u200E\u200F\u2028\u2029\u202A-\u202E\u2066-\u2069]+/g, " ").trim();
+}
+
+function decode(payload) {
+  if (!payload || payload.length > MAX || !/^[A-Za-z0-9_-]+$/.test(payload)) return null;
+  var fields;
+  try {
+    var binary = atob(payload.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((payload.length + 3) % 4));
+    var bytes = Uint8Array.from(binary, function (c) { return c.charCodeAt(0); });
+    fields = new TextDecoder("utf-8", { fatal: true }).decode(bytes).split("\n");
+  } catch (e) { return null; }
+  if ((fields.length !== 5 && fields.length !== 6) || fields[0] !== "1") return null;
+  var id = /^[A-Za-z0-9_.:-]{1,64}$/;
+  var route = { from: fields[1], to: fields[2], fromName: clean(fields[3]), toName: clean(fields[4]), minutes: null };
+  if (!id.test(route.from) || !id.test(route.to) || route.from === route.to || !route.fromName || !route.toName) return null;
+  if (fields.length === 6) {
+    if (!/^[0-9]+$/.test(fields[5])) return null;
+    route.minutes = Number(fields[5]);
+    if (route.minutes < 26297280 || route.minutes > 68374080) return null;
+  }
+  return route;
+}
+
+function show() {
+  var route = decode(location.hash.slice(1));
+  function el(id) { return document.getElementById(id); }
+  el("from").textContent = route ? route.fromName : "Sawaari";
+  el("to").textContent = route ? "\u2192 " + route.toName : "";
+  el("to").hidden = !route;
+  el("bad").hidden = !!route;
+  el("open").hidden = !route;
+  el("open").href = route ? "sawaari://plan?from=" + encodeURIComponent(route.from) + "&to=" + encodeURIComponent(route.to) : "sawaari://plan";
+  var timed = !!route && route.minutes !== null;
+  el("when").hidden = !timed;
+  el("when").textContent = timed
+    ? new Date(route.minutes * 60000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
+    : "";
+  document.title = route ? route.fromName + " \u2192 " + route.toName + " \u00b7 Sawaari" : "Sawaari route";
+  if (/^[0-9]+$/.test(APP_STORE_ID)) {
+    el("store").href = "https://apps.apple.com/app/id" + APP_STORE_ID;
+    el("store").hidden = false;
+  }
+}
+
+show();
+window.addEventListener("hashchange", show);
+</script>
+</body>
+</html>

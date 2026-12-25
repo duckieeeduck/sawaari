@@ -7,37 +7,130 @@
 <title>Sawaari: privacy policy</title>
 <meta name="description" content="What the Sawaari iPhone app keeps on your iPhone, what leaves it and when, and how to delete it.">
 <link rel="canonical" href="https://duckieeeduck.github.io/sawaari/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230E6B73'/%3E%3Cpath d='M470 150h86v725h-86z' fill='%23fff'/%3E%3Cpath d='M875 388v86H430L181 731l-61-61 282-282z' fill='%23F2C200'/%3E%3Cpath d='M845 220l60 61-624 624-61-61z' fill='%23A8126B'/%3E%3Ccircle cx='512' cy='430' r='103' fill='%23fff' stroke='%2314181C' stroke-width='34'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#ffffff;--text:#1a1a1a;--muted:#4a4a4a;--link:#0b57d0;--line:#c9c9c9;--panel:#f4f5f7}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#f2f2f2;--muted:#b5b5b5;--link:#8ab4f8;--line:#3a3a3a;--panel:#1c1c1e}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--text);padding:.5rem 1rem}
-.skip:focus{left:0;z-index:10}
-header,main,footer{max-width:42rem;margin:0 auto;padding:0 1.25rem}
-header{padding-top:1.25rem}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
-a{color:var(--link)}
-a:focus-visible,.scroll:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 .5rem}
-h2{font-size:1.4rem;line-height:1.3;margin:2.25rem 0 .5rem}
-p,ul,ol{margin:.75rem 0}
-li{margin:.4rem 0}
-.muted{color:var(--muted)}
-.note{border:1px solid var(--line);background:var(--panel);border-radius:.5rem;padding:.75rem 1rem}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:36rem;font-size:.95rem;line-height:1.5}
-caption{text-align:left;color:var(--muted);padding:.25rem 0}
-th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
-th{background:var(--panel)}
-code{font:.95em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
+/* Paper first, so the screen colours below stay the page's own. */
+@media print{
+html{font-size:10.5pt!important}
+svg,.map,.skip,header{display:none!important}
+body,body *{background:none!important;color:#000!important}
+.hero,.lede,.wrap,.policy,.policy section,footer{display:block!important;padding:0!important;margin:0!important;min-height:0!important;max-width:none!important}
+.policy section:before,.policy section:after,.policy li:before{display:none!important}
+.policy p,.policy ul{max-width:none!important}footer{border:0!important}.policy ul{list-style:disc!important;padding-left:1.2em!important}.policy li{padding-left:0!important}
+h1{font-size:22pt!important}h2{font-size:14pt!important;margin:1.2em 0 .3em!important;break-after:avoid}
+.scroll{overflow:visible!important}table{font-size:9pt!important}th,td{border:1px solid #777!important}tr{break-inside:avoid}
+}
+:root{--bg:#ffffff;--text:#14262b;--muted:#45575c;--link:#0b5d66;
+--sky1:#0b6a72;--sky2:#3fa9a0;--sky3:#a9dccb;--sun:#fff1c4;--hz:#62b8ab;--lea:#1d7059;--wa:#1b7c83;--wl:#8fd3cc;--pf:#f3e9d8;--pe:#b9a37f;--pr:#d8c6a4;--co:#f4f6f7;--cd:#aab6be;--gl:#17323a;--star:0;
+--col:#0a3d44;--dim:#2c666c;--head:#0e6b73;--rule:#cfe0de;--th:#0e6b73;--soft:#e6f2f0;
+--round:ui-rounded,"SF Pro Rounded","Baloo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--in:max(1.25rem,calc((100vw - 74rem)/2))}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1b20;--text:#eaf2f2;--muted:#a9bdc0;--link:#f2c200;
+--sky1:#04161c;--sky2:#0a3a44;--sky3:#15565a;--sun:#f4e9c8;--hz:#0f4a52;--lea:#0c3d38;--wa:#062930;--wl:#2f7d7f;--pf:#6f6a58;--pe:#2f3230;--pr:#4d4b41;--co:#b9c5ca;--cd:#74838c;--gl:#ffd98a;--star:1;
+--col:#052a31;--dim:#1d4d54;--head:#8fd3cc;--rule:#22424a;--th:#0c3a42;--soft:#12292f}}
+*,:before,:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%;scroll-behavior:smooth}
+@supports (font:-apple-system-body){@media (hover:none) and (pointer:coarse){html{font:-apple-system-body}}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+svg{display:block}p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:2px}
+h1,h2{font-family:var(--round);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.012em}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #14181c;border-radius:6px}
+.policy :focus-visible{outline-color:var(--link);box-shadow:none}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#14181c;padding:.7rem 1rem;z-index:20}
+.skip:focus{left:0}
+/* paint */
+.w{fill:var(--mar)}.y{fill:#f2c200}.g{fill:var(--lea)}.sun{fill:var(--sun)}.h1{opacity:.18}.st{fill:#fff;opacity:var(--star)}
+.hz{fill:var(--hz)}.hz *{fill:var(--hz)}.ln{stroke:none}
+.co{fill:var(--co)}.cd{fill:var(--cd)}.gl{fill:var(--gl)}.dw{fill:#22404a}.k{fill:var(--lea)}.pf{fill:var(--pf)}.pe{fill:var(--pe)}.pr{fill:var(--pr)}.wa{fill:var(--wa)}
+.gl2{stroke:var(--wl);stroke-width:5;stroke-linecap:round;opacity:.55}
+header{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .5rem;min-height:64px;padding:.5rem var(--in);color:#fff;background:#06282e;border-bottom:4px solid #f2c200}
+header .logo{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+header ul{display:flex;flex-wrap:wrap;gap:.25rem}
+header a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+header a:hover{text-decoration:underline}
+header a[aria-current]{background:#fff;color:#14181c}
+.hero{color:#fff;padding-top:clamp(44px,5vw,76px);overflow:hidden;background:linear-gradient(var(--sky1) calc(100% - 330px),var(--sky2) calc(100% - 190px),var(--sky3) calc(100% - 110px))}
+.lede{position:relative;z-index:1;padding:0 1.25rem 0 var(--in);max-width:calc(var(--in) + 43rem)}
+h1{font-size:clamp(2.7rem,6.2vw,4.6rem);line-height:.98}
+.lede p{margin-top:1.1rem;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.5}
+.lede .muted{font-weight:700;color:#fff}
+.lede .note{display:inline-block;font-size:1rem;background:#06282e;border-radius:14px;padding:.7rem 1rem}
+.scene{width:100%;height:clamp(250px,33vw,600px);margin-top:-10px;overflow:visible;position:relative}
+/* the line */
+.map{background:var(--col);padding:2.4rem var(--in) 2.6rem}
+.map ol{position:relative}
+.map li{position:relative}
+.map li:before{content:"";position:absolute;left:9px;top:22px;height:100%;width:8px;background:#f2c200}
+.map li:last-child:before{display:none}
+.map a{position:relative;display:block;min-height:44px;padding:.62rem .6rem .62rem 2.9rem;color:#fff;font-weight:600;line-height:1.3;text-decoration:none;border-radius:12px}
+.map a:hover{text-decoration:underline}
+.map a:before{content:"";position:absolute;left:2px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #14181c;box-shadow:0 0 0 2px #fff}
+/* the text */
+.policy{padding:1rem var(--in) 4rem}
+.policy section{position:relative;padding:3.1rem 0 0;scroll-margin-top:.5rem}
+.policy section:before{content:"";position:absolute;top:1.5rem;left:0;right:0;height:5px;border-radius:3px;background:#f2c200}
+.policy section:after{content:"";position:absolute;top:calc(1.5rem - 9px);left:0;width:23px;height:23px;border-radius:50%;background:#fff;border:5px solid #14181c;box-shadow:0 0 0 2px #fff}
+h2{font-size:clamp(1.65rem,2.6vw,2.1rem);line-height:1.12;color:var(--head);margin-bottom:.9rem}
+.policy p+p,.policy ul+p,.policy p+ul,.policy .scroll+p,.policy p+.scroll{margin-top:1.1rem}
+.policy p,.policy ul{max-width:40rem}
+.policy li{position:relative;padding-left:1.7rem}.policy li+li{margin-top:.95rem}
+.policy li:before{content:"";position:absolute;left:0;top:.48em;width:14px;height:14px;border-radius:50%;border:4px solid var(--head)}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+a[href^=mailto]{overflow-wrap:break-word}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.97rem;line-height:1.5}
+caption{text-align:left;color:var(--muted);padding:0 0 .7rem}
+footer{background:var(--col);color:#fff;padding:1.6rem var(--in) 2.4rem;border-top:8px solid #f2c200}
+footer a{color:#f2c200;display:inline-block;padding:.6rem 0}
+@media (min-width:760px) and (max-width:999.9px),(min-width:1140px){
+.scroll{overflow-x:auto}table{min-width:34rem}
+th{background:var(--th);color:#fff;text-align:left;padding:.7rem .9rem}
+th:first-child{border-radius:14px 0 0 0;width:36%}th:last-child{border-radius:0 14px 0 0;width:38%}
+td{padding:.9rem;vertical-align:top;background:var(--soft);border-top:3px solid var(--bg)}
+tr:last-child td:first-child{border-radius:0 0 0 14px}tr:last-child td:last-child{border-radius:0 0 14px 0}
+}
+@media screen and (max-width:759.9px),screen and (min-width:1000px) and (max-width:1139.9px){
+table,tbody,tr,td,caption{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{background:var(--soft);border-radius:18px;padding:1rem 1.1rem 1.1rem}tr+tr{margin-top:.8rem}
+td:before{content:attr(data-h);display:block;font-weight:700;color:var(--head);font-size:.92rem;margin-bottom:.1rem}td+td{margin-top:.75rem}
+}
+@media (min-width:1000px){
+.scene{margin-top:-96px}
+.wrap{display:flex}
+.map{flex:none;width:calc(var(--in) + 21.5rem);padding:0 1.2rem 0 var(--in)}
+.map ol{position:sticky;top:0;padding:1.6rem 0;max-height:100vh;overflow-y:auto;overscroll-behavior:contain;padding-left:4px}
+.policy{flex:1;min-width:0;padding:1.6rem var(--in) 5rem 4rem}
+.policy section{padding-top:3.6rem;margin-top:1.2rem}
+.policy section:before{left:-4rem}
+.policy section:first-child{margin-top:0}
+}
+@media (prefers-reduced-motion:no-preference){
+.arr{animation:arr 3.6s cubic-bezier(.08,.62,.2,1) both}@keyframes arr{from{transform:translateX(-1200px)}}
+/* where the browser can tie motion to scrolling, the line fills and the train moves as you read; no code runs */
+@supports (animation-timeline:view()) and (timeline-scope:none){@media (min-width:1000px){
+.wrap{timeline-scope:--who,--stays,--leaves,--browser,--permissions,--sharing,--tracking,--deleting,--children,--changes,--rights}
+.policy section{view-timeline-inset:35% 64%;scroll-margin-top:30vh}.policy{padding-bottom:28vh}
+.map ol:before{content:"";position:absolute;left:13px;top:46px;bottom:46px;width:8px;background:var(--dim)}
+.map li:before{transform-origin:top;animation:fill linear both;animation-timeline:var(--t)}
+.map a{animation:here linear;animation-timeline:var(--t)}
+.map li:after{content:"";position:absolute;left:-2px;top:6px;width:30px;height:100%;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath fill='%23fff' stroke='%2314181c' stroke-width='3' d='M3 11Q3 2 15 2t12 9v15q0 5-5 5H8q-5 0-5-5z'/%3E%3Cpath fill='%2314181c' d='M7 11q0-5 8-5t8 5v6H7z'/%3E%3Cpath fill='%23a8126b' d='M4.5 20h21v4h-21z'/%3E%3Ccircle cx='9' cy='27.5' r='1.8' fill='%23f2c200'/%3E%3Ccircle cx='21' cy='27.5' r='1.8' fill='%23f2c200'/%3E%3C/svg%3E") 0 0/30px 34px no-repeat;animation:go linear;animation-timeline:var(--t)}
+.map li:last-child:after{animation-name:stay}
+@keyframes fill{from{transform:scaleY(0)}}
+@keyframes here{from,to{background:#115860}}
+@keyframes go{from{opacity:1;transform:none}to{opacity:1;transform:translateY(100%)}}
+@keyframes stay{from,to{opacity:1}}
+}}}
+@media (max-width:699.9px){.hero{padding-top:1.5rem}.scene{height:190px}h1{font-size:2.35rem}.map{padding-top:1.6rem;padding-bottom:1.6rem}}
+@media (max-width:359.9px){header a{padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (forced-colors:active){.map a:before,.policy section:after{border-color:CanvasText}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
+<svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0E6B73"/><path fill="#fff" d="M470 150h86v725h-86z"/><path fill="#F2C200" d="M875 388v86H430L181 731l-61-61 282-282z"/><path fill="#A8126B" d="M845 220l60 61-624 624-61-61z"/><circle cx="512" cy="430" r="103" fill="#fff" stroke="#14181C" stroke-width="34"/></svg>
 <nav aria-label="Pages">
 <ul>
 <li><a href="./">Support</a></li>
@@ -46,14 +139,47 @@ footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
 </nav>
 </header>
 <main id="main">
+<div class="hero">
+<div class="lede">
 <h1>Sawaari privacy policy</h1>
 <p class="muted">Last updated: 25 December 2026</p>
 <p>Sawaari is an iPhone app that plans trips on the Delhi NCR metro. It has no server of its own, no account, and no advertising or analytics code. This page says what the app keeps on your iPhone, what leaves it and when, and how to delete it.</p>
 <p class="note">Sawaari is independent and not affiliated with DMRC, NCRTC or any metro operator.</p>
+</div>
+<svg class="scene" viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><g id="ch"><rect class="x" x="-13" y="-4" width="26" height="4"/><path class="w" d="M-11.2-4V-18H-8.8V-4ZM-4.7-4V-18H-2.3V-4ZM2.3-4V-18H4.7V-4ZM8.8-4V-18H11.2V-4Z"/><rect class="x" x="-14" y="-21" width="28" height="4"/><path class="w" d="M-10-21C-13.5-28.1-7.5-33.2 0-38C7.5-33.2 13.5-28.1 10-21Z"/><path class="x" d="M2.5-21C6-28.1 3.5-33.2 0-38C7.5-33.2 13.5-28.1 10-21Z"/><path class="y" d="M-1.5-35L0-42.1L1.5-35Z"/></g><g id="tr"><path class="k" d="M-2 0V-28h5V0z"/><path class="g" d="M-20-16C-26-32-12-42-4-38C0-52 16-48 16-36C28-34 24-16 16-14C6-6-12-6-20-16Z"/></g><g id="cc"><rect class="cd" x="40" y="0" width="80" height="12" rx="5"/><path class="co" d="M0 20Q0 10 10 10H234Q244 10 244 20V168Q244 176 236 176H8Q0 176 0 168Z"/><path class="y" d="M0 124h244v28h-244z"/><path class="cd" d="M0 152h244q-2 24-22 24H8q-8 0-8-8z"/><rect class="gl" x="12" y="34" width="62" height="66" rx="11"/><rect class="gl" x="134" y="34" width="62" height="66" rx="11"/><rect class="cd" x="80" y="32" width="46" height="130"/><path class="dw" d="M85 40h15v52h-15zM106 40h15v52h-15z"/><rect class="cd" x="199" y="32" width="46" height="130"/><path class="dw" d="M204 40h15v52h-15zM225 40h15v52h-15z"/></g></defs>
+<g class="st"><circle cx="660" cy="40" r="2"/><circle cx="830" cy="96" r="1.5"/><circle cx="960" cy="20" r="1.6"/><circle cx="1150" cy="-50" r="2"/><circle cx="1420" cy="-20" r="1.6"/><circle cx="1560" cy="70" r="2"/><circle cx="380" cy="130" r="1.5"/></g>
+<circle class="sun h1" cx="1180" cy="190" r="170"/><circle class="sun" cx="1180" cy="190" r="104"/>
+<g class="hz"><rect class="r" x="1180" y="198" width="300" height="64"/><path class="x" d="M1180 198h300v6h-300z"/><path class="k" d="M1189 262V237.6Q1189 226.3 1200 220Q1211 226.3 1211 237.6V262ZM1219 262V237.6Q1219 226.3 1230 220Q1241 226.3 1241 237.6V262ZM1419 262V237.6Q1419 226.3 1430 220Q1441 226.3 1441 237.6V262ZM1449 262V237.6Q1449 226.3 1460 220Q1471 226.3 1471 237.6V262Z"/><rect class="r" x="1282" y="166" width="96" height="96"/><path class="w" d="M1300 262V214.4Q1300 192.3 1330 180Q1360 192.3 1360 214.4V262Z"/><path class="k" d="M1307 262V221.4Q1307 202.5 1330 192Q1353 202.5 1353 221.4V262Z"/><rect class="x" x="1296" y="148" width="68" height="18"/><path class="w" d="M1288 148C1273.3 113.6 1298.5 89 1330 66C1361.5 89 1386.7 113.6 1372 148Z"/><path class="x" d="M1340.5 148C1355.2 113.6 1344.7 89 1330 66C1361.5 89 1386.7 113.6 1372 148Z"/><path class="y" d="M1328.5 69L1330 46.3L1331.5 69Z"/><use href="#ch" x="1248" y="198"/><use href="#ch" x="1412" y="198"/><path class="r" d="M1016.5 262L1018.8 218.8H1041.2L1043.5 262Z"/><path class="d" d="M1034.7 262L1033.9 218.8H1041.2L1043.5 262Z"/><path class="ln" d="M1021.6 262L1023.1 218.8M1026.6 262L1027.2 218.8M1031.3 262L1031.1 218.8"/><path class="d" d="M1016.5 216.6H1043.5L1041.2 220.6H1018.8Z"/><path class="r" d="M1019.7 218.8L1021.4 185.5H1038.6L1040.3 218.8Z"/><path class="d" d="M1033.6 218.8L1033 185.5H1038.6L1040.3 218.8Z"/><path class="ln" d="M1023.6 218.8L1024.7 185.5M1027.4 218.8L1027.9 185.5M1031 218.8L1030.9 185.5"/><path class="d" d="M1019.2 183.2H1040.8L1038.6 187.3H1021.4Z"/><path class="r" d="M1022.1 185.5L1023.5 160.3H1036.5L1037.9 185.5Z"/><path class="d" d="M1032.8 185.5L1032.3 160.3H1036.5L1037.9 185.5Z"/><path class="ln" d="M1025.1 185.5L1025.9 160.3M1028 185.5L1028.4 160.3M1030.8 185.5L1030.7 160.3"/><path class="d" d="M1021.2 158.1H1038.8L1036.5 162.1H1023.5Z"/><path class="w" d="M1024 160.3L1025 142.3H1035L1036 160.3Z"/><path class="x" d="M1032.1 160.3L1031.7 142.3H1035L1036 160.3Z"/><path class="ln" d="M1026.3 160.3L1026.9 142.3M1028.5 160.3L1028.8 142.3M1030.6 160.3L1030.5 142.3"/><path class="d" d="M1022.8 140.1H1037.2L1035 144.1H1025Z"/><path class="r" d="M1025.4 142.3L1026.2 130.6H1033.8L1034.6 142.3Z"/><path class="d" d="M1031.6 142.3L1031.3 130.6H1033.8L1034.6 142.3Z"/><path class="ln" d="M1027.2 142.3L1027.6 130.6M1028.9 142.3L1029 130.6M1030.5 142.3L1030.4 130.6"/><path class="d" d="M1023.9 128.4H1036.1L1033.8 132.4H1026.2Z"/><path class="w" d="M1027.5 128.4C1026.7 124.6 1028.2 121.9 1030 119.4C1031.8 121.9 1033.3 124.6 1032.5 128.4Z"/><path class="x" d="M1030.6 128.4C1031.5 124.6 1030.9 121.9 1030 119.4C1031.8 121.9 1033.3 124.6 1032.5 128.4Z"/><path class="y" d="M1028.5 122.4L1030 117.2L1031.5 122.4Z"/><path class="w" d="M582.8 262C582.8 239.6 586.3 223.9 593.5 217.2C600.7 223.9 630.8 239.6 630.8 262Z"/><path class="x" d="M611.6 262C616.4 239.6 598.3 223.9 593.5 217.2C600.7 223.9 630.8 239.6 630.8 262Z"/><path class="w" d="M749.2 262C749.2 239.6 779.3 223.9 786.5 217.2C793.7 223.9 797.2 239.6 797.2 262Z"/><path class="x" d="M778 262C782.8 239.6 791.3 223.9 786.5 217.2C793.7 223.9 797.2 239.6 797.2 262Z"/><path class="w" d="M603.6 262C603.6 225.2 613.2 199.4 621.3 188.4C629.5 199.4 658 225.2 658 262Z"/><path class="x" d="M636.2 262C641.7 225.2 626.8 199.4 621.3 188.4C629.5 199.4 658 225.2 658 262Z"/><path class="w" d="M722 262C722 225.2 750.5 199.4 758.7 188.4C766.8 199.4 776.4 225.2 776.4 262Z"/><path class="x" d="M754.6 262C760.1 225.2 764.1 199.4 758.7 188.4C766.8 199.4 776.4 225.2 776.4 262Z"/><path class="w" d="M630.8 262C630.8 215.6 644.7 183.1 652.9 169.2C661 183.1 685.2 215.6 685.2 262Z"/><path class="x" d="M663.4 262C668.9 215.6 658.3 183.1 652.9 169.2C661 183.1 685.2 215.6 685.2 262Z"/><path class="w" d="M694.8 262C694.8 215.6 719 183.1 727.1 169.2C735.3 183.1 749.2 215.6 749.2 262Z"/><path class="x" d="M727.4 262C732.9 215.6 732.6 183.1 727.1 169.2C735.3 183.1 749.2 215.6 749.2 262Z"/><path class="w" d="M594 262C594 243.6 602 230.7 610.2 225.2C618.4 230.7 648.4 243.6 648.4 262Z"/><path class="x" d="M626.6 262C632.1 243.6 615.6 230.7 610.2 225.2C618.4 230.7 648.4 243.6 648.4 262Z"/><path class="w" d="M731.6 262C731.6 243.6 761.6 230.7 769.8 225.2C778 230.7 786 243.6 786 262Z"/><path class="x" d="M764.2 262C769.7 243.6 775.2 230.7 769.8 225.2C778 230.7 786 243.6 786 262Z"/><path class="w" d="M661.2 262C661.2 209.2 681.4 172.2 690 156.4C698.6 172.2 718.8 209.2 718.8 262Z"/><path class="x" d="M695.8 262C701.5 209.2 695.8 172.2 690 156.4C698.6 172.2 718.8 209.2 718.8 262Z"/><path class="w" d="M619.6 262C619.6 237.2 634.5 219.8 643.6 212.4C652.7 219.8 680.4 237.2 680.4 262Z"/><path class="x" d="M656.1 262C662.2 237.2 649.7 219.8 643.6 212.4C652.7 219.8 680.4 237.2 680.4 262Z"/><path class="w" d="M699.6 262C699.6 237.2 727.3 219.8 736.4 212.4C745.5 219.8 760.4 237.2 760.4 262Z"/><path class="x" d="M736.1 262C742.2 237.2 742.5 219.8 736.4 212.4C745.5 219.8 760.4 237.2 760.4 262Z"/><path class="w" d="M659.6 262C659.6 235.6 680.9 217.1 690 209.2C699.1 217.1 720.4 235.6 720.4 262Z"/><path class="x" d="M696.1 262C702.2 235.6 696.1 217.1 690 209.2C699.1 217.1 720.4 235.6 720.4 262Z"/><path d="M0 262v-40h60v-26h40v50h70v-30h46v46zM420 262v-66h30v66zM470 262v-44h50v44zM850 262v-80h26v30h30v50z"/></g>
+<use href="#tr" transform="translate(120 264) scale(1.2)"/><use href="#tr" transform="translate(170 264) scale(1.7)"/><use href="#tr" transform="translate(560 264) scale(1.4)"/><use href="#tr" x="900" y="264"/><use href="#tr" transform="translate(1120 264) scale(1.2)"/><use href="#tr" transform="translate(1500 264) scale(1.5)"/><use href="#tr" transform="translate(1550 264) scale(1.1)"/>
+<rect class="wa" x="0" y="260" width="1600" height="160"/><path class="gl2" d="M1090 330h180M1120 352h130M1070 376h150M1140 398h90M300 340h120M620 372h90M800 344h60M520 400h140"/>
+<path class="pr" d="M40 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM260 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM480 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM700 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM920 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM1140 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM1360 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88zM1580 262h70l-16 24v88q19 0 24 8h-86q5-8 24-8v-88z"/><rect class="pf" x="0" y="240" width="1600" height="24"/><rect class="pe" x="0" y="258" width="1600" height="6"/>
+<g class="arr"><g transform="translate(620 130) scale(.56)"><use href="#cc" x="-974" y="0"/><use href="#cc" x="-722" y="0"/><use href="#cc" x="-470" y="0"/><use href="#cc" x="-218" y="0"/><use href="#cc" x="34" y="0"/><rect class="cd" x="326" y="0" width="80" height="12" rx="5"/><path class="co" d="M286 20Q286 10 296 10H456C508 12 540 62 544 128Q546 176 522 176H294Q286 176 286 168Z"/><path class="y" d="M286 124h257v28h-257z"/><path class="cd" d="M286 152h258q-2 24-22 24H294q-8 0-8-8z"/><rect class="gl" x="300" y="34" width="110" height="66" rx="11"/><rect class="cd" x="418" y="32" width="46" height="130"/><path class="dw" d="M423 40h15v52h-15zM444 40h15v52h-15z"/><path class="dw" d="M478 34C506 42 524 72 529 106H478Z"/></g></g>
+<path class="g" d="M1290 420q60-40 150-34t160-26v60z"/><g transform="translate(1390 254) scale(1.42)"><g fill="none" stroke="#252b49" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M75.5 77.6c8.7 3.2 12.8 7.9 11.7 10.9c-1 2.6-7.6 1.4-15.2-1.4c-7.6-2.8-13.4-6.1-12.5-8.7c1.1-3 7.3-4 16-.8z" fill="#70a261"/><path d="M82.5 86.4c-.7 1.8-2.3 2.8-3.6 2.3c-1.3-.5-1.9-2.3-1.3-4c.6-1.7 2.2-2.7 3.6-2.2c1.3 .5 1.9 2.2 1.3 3.9z" fill="#61975f" stroke="none"/><path d="M81.8 86.2c-.4 1.2-1.6 2-2.6 1.6c-1-.4-1.4-1.7-1-2.9c.5-1.2 1.7-1.9 2.6-1.6c1 .4 1.5 1.7 1 2.9z" fill="#eab747" stroke="none"/><path d="M81.4 86c-.3 1-1.2 1.5-2 1.2c-.7-.3-1.1-1.2-.7-2.1c.3-.9 1.2-1.5 1.9-1.2c.8 .3 1.1 1.3 .8 2.1z" fill="#289b9c" stroke="none"/><path d="M80.9 85.9c-.2 .5-.8 .8-1.2 .7c-.5-.2-.7-.8-.5-1.3c.2-.6 .8-.9 1.2-.8c.5 .2 .7 .8 .5 1.4z" fill="#1c2b5b" stroke="none"/><path d="M74.8 83.1c-.6 1.5-1.9 2.3-3.1 1.9c-1.1-.4-1.6-2-1.1-3.4c.5-1.5 1.9-2.3 3.1-1.9c1.1 .4 1.6 1.9 1.1 3.4z" fill="#61975f" stroke="none"/><path d="M74.2 82.9c-.4 1.1-1.4 1.7-2.2 1.3c-.9-.3-1.2-1.4-.8-2.4c.3-1.1 1.3-1.7 2.2-1.4c.8 .3 1.2 1.4 .8 2.5z" fill="#eab747" stroke="none"/><path d="M73.8 82.8c-.2 .7-1 1.2-1.6 1c-.7-.3-1-1.1-.7-1.9c.3-.8 1-1.2 1.7-1c.6 .3 .9 1.1 .6 1.9z" fill="#289b9c" stroke="none"/><path d="M73.4 82.6c-.2 .5-.6 .7-1 .6c-.4-.1-.6-.6-.4-1.1c.2-.5 .6-.8 1-.6c.4 .1 .6 .6 .4 1.1z" fill="#1c2b5b" stroke="none"/><path d="M39.6 86l0 3.7M36.3 89.7l6.5 0" stroke-width="3.3"/><path d="M39.6 86l0 3.7M36.3 89.7l6.5 0" stroke="#e39e6e" stroke-width="1.8"/><path d="M52.4 86l0 3.7M49.2 89.7l6.5 0" stroke-width="3.3"/><path d="M52.4 86l0 3.7M49.2 89.7l6.5 0" stroke="#e39e6e" stroke-width="1.8"/><path d="M46 49.2c14.5 0 20.7 10.7 20.7 22.1c0 11-9.3 15.6-20.7 15.6c-11.4 0-20.7-4.6-20.7-15.6c0-11.4 6.2-22.1 20.7-22.1z" fill="#286fb0" stroke-width="2.4"/><path d="M57 72.7c0 6.1-4.9 11-11 11c-6.1 0-11-4.9-11-11c0-6.1 4.9-11.1 11-11.1c6.1 0 11 5 11 11.1z" fill="#8fc3e0" fill-opacity=".35" stroke="none"/><path d="M39.7 69.9q2.6 2.8 5.2 0M47.1 69.9q2.6 2.8 5.2 0M43.4 74.5q2.6 2.8 5.2 0M36.1 74.5q2.5 2.8 5.1 0M50.8 74.5q2.6 2.8 5.1 0M39.7 79.1q2.6 2.8 5.2 0M47.1 79.1q2.6 2.8 5.2 0" stroke="#1b497e" stroke-width=".9" stroke-opacity=".35"/><path d="M25.3 61c3.9-1 7.5 3.3 8.9 8.7c1.3 5.3-.9 8.3-4.3 9.1c-3.5 .9-6.8-.6-8.2-6c-1.4-5.3-.3-10.8 3.6-11.8z" fill="#a7966d" stroke="none"/><path d="M23.9 68.1l7.4-1.9M23.9 71.8l7.4-1.9M23.9 75.4l7.4-1.8" stroke="#f3e3c3" stroke-width="1.1" stroke-opacity=".7"/><path d="M25.3 61c3.9-1 7.5 3.3 8.9 8.7c1.3 5.3-.9 8.3-4.3 9.1c-3.5 .9-6.8-.6-8.2-6c-1.4-5.3-.3-10.8 3.6-11.8z"/><path d="M66.7 61c3.9 1 5 6.5 3.6 11.8c-1.4 5.4-4.7 6.9-8.2 6c-3.4-.8-5.6-3.8-4.3-9.1c1.4-5.4 5-9.7 8.9-8.7z" fill="#a7966d" stroke="none"/><path d="M60.7 66.2l7.4 1.9M60.7 69.9l7.4 1.9M60.7 73.6l7.4 1.8" stroke="#f3e3c3" stroke-width="1.1" stroke-opacity=".7"/><path d="M66.7 61c3.9 1 5 6.5 3.6 11.8c-1.4 5.4-4.7 6.9-8.2 6c-3.4-.8-5.6-3.8-4.3-9.1c1.4-5.4 5-9.7 8.9-8.7z"/><path d="M46 17q-4.5-3.6-9.1-12.1" stroke-width="1.3"/><path d="M39.1 3.2c1.2 1.6 1.2 3.7 0 4.6c-1.2 .9-3.2 .3-4.4-1.3c-1.2-1.6-1.2-3.6 0-4.5c1.2-.9 3.2-.4 4.4 1.2z" fill="#89a971" stroke-width="1.2"/><path d="M37.9 5.1c0 .8-.4 1.4-1 1.4c-.6 0-1-.6-1-1.4c0-.7 .4-1.3 1-1.3c.6 0 1 .6 1 1.3z" fill="#1c2b5b" stroke="none"/><path d="M46 17q0-3.6 0-15.2" stroke-width="1.3"/><path d="M48.7 1.8c0 2.1-1.2 3.7-2.7 3.7c-1.5 0-2.7-1.6-2.7-3.7c0-2 1.2-3.6 2.7-3.6c1.5 0 2.7 1.6 2.7 3.6z" fill="#89a971" stroke-width="1.2"/><path d="M47 2.1c0 .7-.4 1.3-1 1.3c-.6 0-1-.6-1-1.3c0-.7 .4-1.3 1-1.3c.6 0 1 .6 1 1.3z" fill="#1c2b5b" stroke="none"/><path d="M46 17q4.5-3.6 9.1-12.1" stroke-width="1.3"/><path d="M57.3 6.5c-1.2 1.6-3.2 2.2-4.4 1.3c-1.2-.9-1.2-3 0-4.6c1.2-1.6 3.2-2.1 4.4-1.2c1.2 .9 1.2 2.9 0 4.5z" fill="#89a971" stroke-width="1.2"/><path d="M56.1 5.1c0 .8-.4 1.4-1 1.4c-.6 0-1-.6-1-1.4c0-.7 .4-1.3 1-1.3c.6 0 1 .6 1 1.3z" fill="#1c2b5b" stroke="none"/><path d="M67.9 35.8c0 11.4-9.8 20.7-21.9 20.7c-12.1 0-21.9-9.3-21.9-20.7c0-11.4 9.8-20.6 21.9-20.6c12.1 0 21.9 9.2 21.9 20.6z" fill="#286fb0" stroke-width="1.8"/><path d="M32 32.5q5.8-6.4 11.9-1.2q-6.1-2.7-11.9 1.2" fill="#ffffff" fill-opacity=".95" stroke="none"/><path d="M33 38.3q4.8 3.9 10-.6q-5.2 2.4-10 .6" fill="#ffffff" fill-opacity=".9" stroke="none"/><path d="M48.4 32.5q5.8-6.4 11.9-1.2q-6.1-2.7-11.9 1.2" fill="#ffffff" fill-opacity=".95" stroke="none"/><path d="M49.3 38.3q4.9 3.9 10.1-.6q-5.2 2.4-10.1 .6" fill="#ffffff" fill-opacity=".9" stroke="none"/><path d="M34.5 42.2c0 2.5-2.1 4.6-4.6 4.6c-2.5 0-4.5-2.1-4.5-4.6c0-2.5 2-4.5 4.5-4.5c2.5 0 4.6 2 4.6 4.5z" fill="#f4968b" fill-opacity=".19" stroke="none"/><path d="M66.6 42.2c0 2.5-2 4.6-4.5 4.6c-2.5 0-4.6-2.1-4.6-4.6c0-2.5 2.1-4.5 4.6-4.5c2.5 0 4.5 2 4.5 4.5z" fill="#f4968b" fill-opacity=".19" stroke="none"/><path d="M41 34.6c0 2-1.5 3.6-3.2 3.6c-1.7 0-3.2-1.6-3.2-3.6c0-1.9 1.5-3.5 3.2-3.5c1.7 0 3.2 1.6 3.2 3.5z" fill="#252b49" stroke="none"/><path d="M40.1 33.4c0 .7-.6 1.3-1.3 1.3c-.8 0-1.4-.6-1.4-1.3c0-.8 .6-1.4 1.4-1.4c.7 0 1.3 .6 1.3 1.4z" fill="#ffffff" stroke="none"/><path d="M37.2 36c0 .4-.2 .6-.5 .6c-.3 0-.5-.2-.5-.6c0-.2 .2-.5 .5-.5c.3 0 .5 .3 .5 .5z" fill="#ffffff" fill-opacity=".8" stroke="none"/><path d="M57.4 34.6c0 2-1.5 3.6-3.2 3.6c-1.7 0-3.2-1.6-3.2-3.6c0-1.9 1.5-3.5 3.2-3.5c1.7 0 3.2 1.6 3.2 3.5z" fill="#252b49" stroke="none"/><path d="M56.5 33.4c0 .7-.6 1.3-1.4 1.3c-.7 0-1.3-.6-1.3-1.3c0-.8 .6-1.4 1.3-1.4c.8 0 1.4 .6 1.4 1.4z" fill="#ffffff" stroke="none"/><path d="M53.6 36c0 .4-.2 .6-.5 .6c-.3 0-.5-.2-.5-.6c0-.2 .2-.5 .5-.5c.3 0 .5 .3 .5 .5z" fill="#ffffff" fill-opacity=".8" stroke="none"/><path d="M43.3 40.1q2.7-1.2 5.4 0q-.3 3-2.7 5.5q-2.4-2.5-2.7-5.5" fill="#f9e7c8" stroke-width="1"/></g></g></svg>
+</div>
 
+<div class="wrap">
+<nav class="map" data-map aria-label="Sections of this page">
+<ol>
+<li style="--t:--who"><a href="#who">Who is responsible</a></li>
+<li style="--t:--stays"><a href="#stays">What stays on your iPhone</a></li>
+<li style="--t:--leaves"><a href="#leaves">What leaves your iPhone, and when</a></li>
+<li style="--t:--browser"><a href="#browser">Ticket websites in Sawaari's browser</a></li>
+<li style="--t:--permissions"><a href="#permissions">Permissions you can allow or refuse</a></li>
+<li style="--t:--sharing"><a href="#sharing">Sharing a trip, and sync</a></li>
+<li style="--t:--tracking"><a href="#tracking">No tracking</a></li>
+<li style="--t:--deleting"><a href="#deleting">Deleting your data</a></li>
+<li style="--t:--children"><a href="#children">Children</a></li>
+<li style="--t:--changes"><a href="#changes">Changes</a></li>
+<li style="--t:--rights"><a href="#rights">Your rights and complaints</a></li>
+</ol>
+</nav>
+<div class="policy">
+<section id="who" style="view-timeline-name:--who">
 <h2>Who is responsible</h2>
-<p>Sawaari is made by Vikrant Chaudhary, an individual developer in India. Contact, and the address for questions and complaints: <a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work+sawaari@gmail.com</a>.</p>
+<p>Sawaari is made by Vikrant Chaudhary, an individual developer in India. Contact, and the address for questions and complaints: <a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work<wbr>+sawaari<wbr>@gmail.com</a>.</p>
+</section>
 
+<section id="stays" style="view-timeline-name:--stays">
 <h2>What stays on your iPhone</h2>
 <p>Sawaari plans trips, shows maps, fares and train times, and keeps your tickets without a network. These things are stored on your iPhone only:</p>
 <ul>
@@ -65,31 +191,37 @@ footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
 <li><strong>Settings</strong> such as language, theme and alerts.</li>
 </ul>
 <p>Tickets and places are kept in the app's private storage, which iOS protects while your iPhone is locked. They are part of the iPhone backups you make.</p>
+</section>
 
+<section id="leaves" style="view-timeline-name:--leaves">
 <h2>What leaves your iPhone, and when</h2>
 <p>Sawaari makes few network requests of its own, over HTTPS only. Each one is in this table.</p>
 <div class="scroll" role="region" aria-label="Network requests of the app" tabindex="0">
-<table>
+<table role="table">
 <caption>Hosts that Sawaari itself loads or asks</caption>
-<thead>
-<tr><th scope="col">Where</th><th scope="col">When</th><th scope="col">What is sent</th></tr>
+<thead role="rowgroup">
+<tr role="row"><th scope="col" role="columnheader">Where</th><th scope="col" role="columnheader">When</th><th scope="col" role="columnheader">What is sent</th></tr>
 </thead>
-<tbody>
-<tr><td><code>itunes.apple.com</code>, then Apple's image servers (<code>mzstatic.com</code>)</td><td>When the Buy ticket or Recharge screen shows payment-app icons; again after 30 days</td><td>Your IP address, the app's user agent, and the App Store ID of each app shown. This needs no tap, and the session keeps no cookies or cache.</td></tr>
-<tr><td><code>raw.githubusercontent.com</code></td><td>Only when you tap Update metro data in Settings</td><td>A plain request for a data file: no account, no identifier, no cookies and no cache. GitHub sees your IP address. What comes back is a public data file (stations, fares, interchanges, notices) that the app checks against a signature before it uses it. Nothing about you is sent. Importing a file from Files sends nothing.</td></tr>
-<tr><td><code>delhimetrorail.com</code>, <code>backend.delhimetrorail.com</code>, <code>challenges.cloudflare.com</code></td><td>Only when you tap Update metro data in Settings</td><td>Your IP address and an anonymous short-lived session, kept nowhere. The app loads DMRC's home page in a hidden browser, with Cloudflare's check if DMRC's page shows it, and reads station details from DMRC's public journey-planner service. Everything else is blocked in that hidden page.</td></tr>
-<tr><td>Apple Maps</td><td>When the street map is on screen, while you type a place to search for, when a station sheet opens (places around the station), and when a station sheet or a trip's route shows street-level pictures (Look Around)</td><td>The area you are viewing, the text you type in place search, the coordinates of the station whose sheet you open, and for Look Around the coordinates of a station or of the walk between two stations, never your own position. Apple handles them.</td></tr>
-<tr><td><code>tripozo.com</code>, <code>confirmtkt.com</code>, <code>dmrcsmartcard.com</code></td><td>When you open that site from Buy ticket or Recharge metro card</td><td>Whatever you type or fill there (stations, name, mobile, email, UPI ID, payment details), cookies and device information. These sites are run by their owners under their own policies.</td></tr>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-h="Where"><code>itunes.apple.com</code>, then Apple's image servers (<code>mzstatic.com</code>)</td><td role="cell" data-h="When">When the Buy ticket or Recharge screen shows payment-app icons; again after 30 days</td><td role="cell" data-h="What is sent">Your IP address, the app's user agent, and the App Store ID of each app shown. This needs no tap, and the session keeps no cookies or cache.</td></tr>
+<tr role="row"><td role="cell" data-h="Where"><code>raw.githubusercontent.com</code></td><td role="cell" data-h="When">Only when you tap Update metro data in Settings</td><td role="cell" data-h="What is sent">A plain request for a data file: no account, no identifier, no cookies and no cache. GitHub sees your IP address. What comes back is a public data file (stations, fares, interchanges, notices) that the app checks against a signature before it uses it. Nothing about you is sent. Importing a file from Files sends nothing.</td></tr>
+<tr role="row"><td role="cell" data-h="Where"><code>delhimetrorail.com</code>, <code>backend.delhimetrorail.com</code>, <code>challenges.cloudflare.com</code></td><td role="cell" data-h="When">Only when you tap Update metro data in Settings</td><td role="cell" data-h="What is sent">Your IP address and an anonymous short-lived session, kept nowhere. The app loads DMRC's home page in a hidden browser, with Cloudflare's check if DMRC's page shows it, and reads station details from DMRC's public journey-planner service. Everything else is blocked in that hidden page.</td></tr>
+<tr role="row"><td role="cell" data-h="Where">Apple Maps</td><td role="cell" data-h="When">When the street map is on screen, while you type a place to search for, when a station sheet opens (places around the station), and when a station sheet or a trip's route shows street-level pictures (Look Around)</td><td role="cell" data-h="What is sent">The area you are viewing, the text you type in place search, the coordinates of the station whose sheet you open, and for Look Around the coordinates of a station or of the walk between two stations, never your own position. Apple handles them.</td></tr>
+<tr role="row"><td role="cell" data-h="Where"><code>tripozo.com</code>, <code>confirmtkt.com</code>, <code>dmrcsmartcard.com</code></td><td role="cell" data-h="When">When you open that site from Buy ticket or Recharge metro card</td><td role="cell" data-h="What is sent">Whatever you type or fill there (stations, name, mobile, email, UPI ID, payment details), cookies and device information. These sites are run by their owners under their own policies.</td></tr>
 </tbody>
 </table>
 </div>
 <p>Tripozo, ConfirmTkt, DMRC, UPI apps and payment gateways are independent. Sawaari does not control how they handle your data.</p>
 <p><strong>Links that open outside Sawaari.</strong> When you tap a link to Apple Maps or Google Maps, a ride app, a payment app, a seller's app or website, or an official page named in the Visiting Delhi guide, iOS opens Safari or the other app, under its own privacy rules. What is sent is the link: station names or coordinates, or a payment link the ticket site produced.</p>
+</section>
 
+<section id="browser" style="view-timeline-name:--browser">
 <h2>Ticket websites in Sawaari's browser</h2>
 <p>Ticket websites open in a browser inside Sawaari. It keeps the site's cookies (for example a ConfirmTkt login) in a store that belongs to Sawaari and is separate from Safari, so you do not log in at every visit. Other website data is removed when you close the store. The whole store, logins included, is removed when you tap Sign out of ticket websites in Settings, when you erase all data, and automatically 30 days after your last visit. The browser blocks known advertising and analytics hosts, denies the page camera, motion and location, and has no address bar.</p>
 <p>To find a ticket, Sawaari looks for a QR code in a picture of the part of the page that is on screen, on your iPhone. Nothing of the page is sent to Sawaari or anyone else by this.</p>
+</section>
 
+<section id="permissions" style="view-timeline-name:--permissions">
 <h2>Permissions you can allow or refuse</h2>
 <ul>
 <li><strong>Location</strong>, while you use the app: nearby stations, and following a trip you started, with alerts before your change and your stop. During a trip it also runs in the background, and iOS shows its location indicator. Sawaari never sends your location anywhere.</li>
@@ -100,14 +232,20 @@ footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
 <li><strong>NFC</strong>, when you tap Read the card's chip: the chip ID of a Delhi Metro card. Nothing is written to the card or sent anywhere.</li>
 <li><strong>Face ID</strong>, if you turn on Lock tickets with Face ID. iOS tells Sawaari only whether it matched.</li>
 </ul>
+</section>
 
+<section id="sharing" style="view-timeline-name:--sharing">
 <h2>Sharing a trip, and sync</h2>
 <p>What you share goes where you send it, through the share sheet. A <code>.sawaari</code> file and QR pictures contain the ticket codes you chose to include: share them only with people you trust. The link of a route contains its two stations and no ticket. They stand after the # in the link, which browsers do not send to the website.</p>
 <p>Sync is off until you pick a folder in iCloud Drive. When it is on, Sawaari keeps one file, Sawaari Sync.json, in that folder. It holds your tickets with their QR codes, your metro cards (name, colour, balance, history and the last 4 digits; a Delhi Metro card's 11-digit number in full) and your saved places. Anyone who can open that folder can use the tickets. Your iCloud account, not Sawaari, stores it.</p>
+</section>
 
+<section id="tracking" style="view-timeline-name:--tracking">
 <h2>No tracking</h2>
 <p>Sawaari does not track you across apps or websites, shows no advertising, and sends no identifier for your device or for you anywhere.</p>
+</section>
 
+<section id="deleting" style="view-timeline-name:--deleting">
 <h2>Deleting your data</h2>
 <ul>
 <li>Turn a feature off in Settings: location for trips, or ticket screenshot detection.</li>
@@ -117,15 +255,24 @@ footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
 <li>Deleting the app removes its storage. Your saved details in the Keychain can outlive an uninstall on iOS, so Sawaari removes them the first time a fresh install opens.</li>
 <li>If you turned on sync, delete Sawaari Sync.json in the iCloud Drive folder you chose.</li>
 </ul>
+</section>
 
+<section id="children" style="view-timeline-name:--children">
 <h2>Children</h2>
 <p>Sawaari is not directed at children and collects no personal data from anyone.</p>
+</section>
 
+<section id="changes" style="view-timeline-name:--changes">
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes. The app does not collect new kinds of data without an update to this page.</p>
+</section>
 
+<section id="rights" style="view-timeline-name:--rights">
 <h2>Your rights and complaints</h2>
-<p>Under India's Digital Personal Data Protection Act 2023 you can ask what is held about you and ask for it to be erased. Sawaari holds no personal data about you on any server; the controls above remove what is on your iPhone. For any concern write to <a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work+sawaari@gmail.com</a>.</p>
+<p>Under India's Digital Personal Data Protection Act 2023 you can ask what is held about you and ask for it to be erased. Sawaari holds no personal data about you on any server; the controls above remove what is on your iPhone. For any concern write to <a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work<wbr>+sawaari<wbr>@gmail.com</a>.</p>
+</section>
+</div>
+</div>
 </main>
 <footer>
 <p>Made by Vikrant Chaudhary. <a href="./">Support</a></p>

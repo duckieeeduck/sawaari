@@ -7,31 +7,182 @@
 <title>Sawaari: support</title>
 <meta name="description" content="Support for Sawaari, an iPhone app that plans Delhi NCR metro trips and keeps your tickets and metro cards on your iPhone.">
 <link rel="canonical" href="https://duckieeeduck.github.io/sawaari/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%230E6B73'/%3E%3Cpath d='M470 150h86v725h-86z' fill='%23fff'/%3E%3Cpath d='M875 388v86H430L181 731l-61-61 282-282z' fill='%23F2C200'/%3E%3Cpath d='M845 220l60 61-624 624-61-61z' fill='%23A8126B'/%3E%3Ccircle cx='512' cy='430' r='103' fill='%23fff' stroke='%2314181C' stroke-width='34'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#ffffff;--text:#1a1a1a;--muted:#4a4a4a;--link:#0b57d0;--line:#c9c9c9;--panel:#f4f5f7}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#f2f2f2;--muted:#b5b5b5;--link:#8ab4f8;--line:#3a3a3a;--panel:#1c1c1e}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.skip{position:absolute;left:-999px;top:0;background:var(--panel);color:var(--text);padding:.5rem 1rem}
-.skip:focus{left:0;z-index:10}
-header,main,footer{max-width:42rem;margin:0 auto;padding:0 1.25rem}
-header{padding-top:1.25rem}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.25rem;flex-wrap:wrap}
-a{color:var(--link)}
-a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-h1{font-size:2rem;line-height:1.2;margin:1.5rem 0 .5rem}
-h2{font-size:1.4rem;line-height:1.3;margin:2.25rem 0 .5rem}
-h3{font-size:1.1rem;line-height:1.4;margin:1.5rem 0 .25rem}
-p,ul,ol{margin:.75rem 0}
-.muted{color:var(--muted)}
-.note{border:1px solid var(--line);background:var(--panel);border-radius:.5rem;padding:.75rem 1rem}
-footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
+@media print{
+:root:root{--fg:#000;--a:#000}
+html{font-size:11pt!important}
+svg,.map,.skip,header{display:none!important}main{display:block!important}
+.vh{position:static!important;width:auto!important;height:auto!important;clip-path:none!important}
+body,body *{background:none!important;color:#000!important;box-shadow:none!important}
+.hero,.contact,.ask,.ride,.deep,.dusk,.in,.lede,.three,.two,.coaches,footer{display:block!important;padding:0!important;margin:0!important;min-height:0!important;max-width:none!important}
+.stop,.coaches li,.coaches li div{display:block!important;border:0!important;padding:0!important;margin:0 0 .6em!important;min-height:0!important;max-width:none!important}
+.stop:before,.stop:after,.stop h3:before,.map:before{display:none!important}
+.contact .in>*{max-width:none!important}.mail{display:inline!important;margin:0!important}.mail a{display:inline!important;padding:0!important;font-size:1em!important}h1{font-size:24pt}h2,h3{break-after:avoid;margin:1em 0 .3em!important}
+}
+:root{--bg:#0a3d44;--text:#fff;--muted:#bfe0dc;--link:#f2c200;
+--sky1:#0b6a72;--sky2:#3fa9a0;--sky3:#fbd98c;--sun:#fff1c4;--hz:#6fc0b2;
+--red:#b8472f;--redd:#8a2e22;--mar:#fff5e2;--mard:#dcc7a6;--sto:#e3ae6b;--stod:#b97f42;--op:#4a1d1a;--lea:#1d7059;
+--co:#e9edf0;--cd:#aab6be;--gl:#17323a;--pf:#e8cf9c;--pe:#8c6a3f;
+--mag:#a8126b;--wall:#0e6b73;--mari:#f2c200;--mink:#14181c;--card:#fff;--cink:#14181c;--rail:#14181c;
+--e1:#7a4a2e;--e2:#4e2d20;--tube:#0d1c24;--rim:#8d6146;--lit:#ffe2a0;
+--d1:#4c1040;--d2:#a8126b;--d3:#f59a4a;--ground:#2a0a26;--star:0;
+--round:ui-rounded,"SF Pro Rounded","Baloo 2",Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--ink:#14181c;--in:max(1.25rem,calc((100vw - 74rem)/2));--fg:var(--text);--a:var(--link)}
+@media (prefers-color-scheme:dark){:root{--bg:#052a31;--text:#fff;--muted:#a9ceca;--link:#f2c200;
+--sky1:#04161c;--sky2:#0a3a44;--sky3:#1f6f6c;--sun:#f4e9c8;--hz:#0f4a52;
+--red:#6b2b2b;--redd:#46191c;--mar:#a9c0c0;--mard:#64807f;--sto:#7a6249;--stod:#4f3f33;--op:#ffc95c;--lea:#0c3d38;
+--co:#b9c5ca;--cd:#74838c;--gl:#ffd98a;--pf:#6f6a58;--pe:#2f3230;
+--mag:#6d0f45;--wall:#07404a;--mari:#10262e;--mink:#fff;--card:#1b3a43;--cink:#fff;--rail:#f2c200;
+--e1:#3a2822;--e2:#241614;--tube:#04090c;--rim:#4f3a30;--lit:#ffd98a;
+--d1:#1c0a26;--d2:#4a1040;--d3:#9a3f4c;--ground:#10060f;--star:1}}
+*,:before,:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%;scroll-behavior:smooth}
+@supports (font:-apple-system-body){@media (hover:none) and (pointer:coarse){html{font:-apple-system-body}}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+svg{display:block}p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}p+p{margin-top:1em}
+a{color:var(--a);text-underline-offset:.18em;text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--round);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1}
+h3{font-size:clamp(1.4rem,2.1vw,1.65rem);line-height:1.18}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink);border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#14181c;padding:.7rem 1rem;z-index:20}
+.skip:focus{left:0}
+.in{padding-left:var(--in);padding-right:var(--in)}
+.r{fill:var(--red)}.d{fill:var(--redd)}.w{fill:var(--mar)}.x{fill:var(--mard)}.y{fill:#f2c200}.m{fill:#a8126b}.k{fill:var(--op)}.s{fill:var(--sto)}.t{fill:var(--stod)}.g{fill:var(--lea)}
+.ln{stroke:var(--mar);stroke-width:1;opacity:.35}.hz{fill:var(--hz);--red:var(--hz);--redd:var(--hz);--mar:var(--hz);--mard:var(--hz);--op:var(--hz)}.hz .y{fill:var(--hz)}.sun{fill:var(--sun)}.h1{opacity:.16}.h2{opacity:.22}.st{fill:#fff;opacity:var(--star)}
+.co{fill:var(--co)}.cd{fill:var(--cd)}.gl{fill:var(--gl)}.dw{fill:#22404a}.ink{fill:#14181c}.pf{fill:var(--pf)}.pe{fill:var(--pe)}.sh{fill:#000;opacity:.2}
+.dots{stroke:#b98f00;stroke-width:6;stroke-dasharray:0 13;stroke-linecap:round}.jt{fill:none;stroke:var(--pe);stroke-width:1.5;opacity:.4}.kt{fill:none;stroke:#f2c200;stroke-width:1.6}
+.wh{fill:#fff}.te{fill:#0e6b73}.br{fill:#c9573c}.sk2{fill:#8fd3cc}.lit{fill:var(--lit)}.tb{fill:var(--tube)}.rim{fill:var(--rim)}
+.ln2{fill:#eef2f3;stroke:#14181c;stroke-width:2.5}.ring{fill:none;stroke:#14181c;stroke-width:3;opacity:.55}
+.st1{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.stY{stroke:#f2c200}
+header{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .5rem;min-height:64px;padding:.5rem var(--in);color:#fff;background:#06282e;border-bottom:4px solid #f2c200}
+header .logo{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 2px #fff8}
+header ul{display:flex;flex-wrap:wrap;gap:.25rem}
+header a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+header a:hover{text-decoration:underline}
+header a[aria-current]{background:#fff;color:#14181c}
+.hero{position:relative;padding-top:clamp(40px,5vw,72px);overflow:hidden;background:linear-gradient(var(--sky1) calc(100% - 430px),var(--sky2) calc(100% - 250px),var(--sky3) calc(100% - 130px))}
+.lede{position:relative;z-index:2;padding:0 1.25rem 0 var(--in);max-width:calc(var(--in) + 37rem)}
+.word{width:min(100%,34rem);height:auto}
+.lede p{font-size:clamp(1.12rem,1.7vw,1.32rem);line-height:1.42;margin-top:1.3rem;font-weight:500}
+.lede .note{display:inline-block;font-size:1rem;background:#06282e;border-radius:14px;padding:.7rem 1rem;margin-top:1.2rem;font-weight:400}
+.scene{width:100%;height:clamp(330px,32vw,620px);margin-top:-24px;overflow:visible;position:relative}
+.roof{position:absolute;top:-1px;right:0;height:100%;width:44%;overflow:visible}.rf{fill:#06282e}.rl{fill:#0d4a52}.lp{fill:#fff1c4}.bm{fill:#fff1c4;opacity:.13}
+.contact{--a:#fff;position:relative;background:var(--mag);overflow:hidden;display:flex;align-items:center;min-height:clamp(560px,50vw,760px)}
+.contact .in{position:relative;padding-top:4rem;padding-bottom:4rem}
+.contact p{max-width:30rem}.contact h2{margin-bottom:1.4rem}
+.inter{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.inter path[class^=l]{fill:none;stroke-width:34}.l1{stroke:#f2c200}.l2{stroke:#2e8fa6}.l3{stroke:#fff}
+.hub{fill:#fff;stroke:#14181c;stroke-width:26}
+.mail{display:block;margin:1rem 0 1.1rem;font-weight:700}
+.mail a{display:inline-block;max-width:calc(100% - .8rem);padding:.75rem 1.1rem;border-radius:16px;background:#f2c200;color:#14181c;font-size:1.06rem;line-height:1.25;text-decoration-thickness:2px;vertical-align:bottom}
+.mail a:hover{background:#ffd94a}
+.ask{background:var(--bg);padding:5rem 0 0}
+.map{position:relative;margin-top:2rem}
+.map a{position:relative;display:block;color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
+.map a:hover{text-decoration:underline}
+.map a:after{content:"";position:absolute;border-radius:50%;background:#fff;border:5px solid #14181c;box-shadow:0 0 0 3px #fff}
+.three,.two{display:grid}
+.stop{position:relative;scroll-margin-top:1rem}.stop h3{margin-bottom:.7rem}
+.post{width:100%;height:200px;border-radius:22px}.by{background:#f2c200}svg.br{background:#c9573c}.bt{background:#3fa9a0}
+.three{background:var(--wall)}
+.ride{position:relative;background:var(--mari);color:var(--mink);--a:var(--mink);padding:5rem 0 0}
+.ride h3{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.05;max-width:22em;margin-bottom:2.2rem}
+.coaches li{position:relative;background:var(--card);color:var(--cink);overflow:hidden}
+.coaches div{padding:1rem 1.1rem 1.6rem}
+.cwin{background:#0e6b73;width:100%;height:120px}
+.cwin .g{fill:#1d7059}
+.rails{width:100%;height:84px}.rails path{fill:none;stroke:#14181c}.rails .rr{stroke:var(--rail)}.rails .hb{stroke:var(--cd)}
+.deep{background:linear-gradient(var(--e1),var(--e2));color:#fff;overflow:hidden}
+.strata{width:100%;height:80px;margin-top:-1px}.e0{fill:var(--mari)}.eg{fill:var(--lea)}
+.tunnel{width:100%;height:clamp(170px,14vw,240px)}.und{--co:#c9d3d8;--cd:#87949c;--gl:#ffd98a}
+.dusk{position:relative;overflow:hidden;background:linear-gradient(var(--d1) calc(100% - 520px),var(--d2) calc(100% - 270px),var(--d3) calc(100% - 130px))}
+.last{--hz:#c04a7a;--red:#5d1440;--redd:#430d30;--mar:#f3b98f;--mard:#c67d78;--sto:#7c2a4c;--stod:#5c1a3e;--op:#2a0a26;--lea:#3b0f35;--pf:#54183f;--pe:#2a0a26;--sun:#ffd58a;--gl:#ffd98a;margin-top:-40px}
+footer{background:var(--ground);padding:1.6rem var(--in) 2.4rem}
+footer a{display:inline-block;padding:.6rem 0}
+.stop:target h3{text-decoration:underline;text-decoration-color:#f2c200;text-decoration-thickness:4px;text-underline-offset:.2em}
+
+@media (min-width:1000px){
+.contact .in>*{max-width:min(30rem,38vw)}
+.map ol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:1fr 76px 1fr}
+.map:before{content:"";position:absolute;top:50%;height:14px;margin-top:-7px;left:calc(var(--in)*-1);width:calc(var(--in) + 700%/9);background:#f2c200;border-radius:0 7px 7px 0}
+.map li:nth-child(odd){grid-row:1;align-self:end}.map li:nth-child(even){grid-row:3}
+.map li:nth-child(1){grid-column:1/3}.map li:nth-child(2){grid-column:2/4}.map li:nth-child(3){grid-column:3/5}.map li:nth-child(4){grid-column:4/6}.map li:nth-child(5){grid-column:5/7}.map li:nth-child(6){grid-column:6/8}.map li:nth-child(7){grid-column:7/9}.map li:nth-child(8){grid-column:8/10}
+.map a{padding:0 1rem 0 14px;border-left:4px solid #fff7}
+.map li:nth-child(odd) a{padding-bottom:22px}.map li:nth-child(even) a{padding-top:22px}
+.map a:after{width:30px;height:30px;left:-17px}
+.map li:nth-child(odd) a:after{bottom:-53px}.map li:nth-child(even) a:after{top:-53px}
+.map li:last-child a{border-color:transparent;margin-right:-1rem}
+.map:after{content:"";position:absolute;top:50%;width:68px;height:42px;margin-top:-21px;left:calc(var(--at,0)*100%/9 - 32px);transition:left .9s cubic-bezier(.4,0,.2,1);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 42'%3E%3Cpath fill='%23fff' stroke='%2314181c' stroke-width='4' d='M2 12q0-10 10-10h32q18 2 22 24 1 12-9 12H12q-10 0-10-10z'/%3E%3Cpath fill='%23a8126b' d='M4 24h61l.6 7H4z'/%3E%3Cpath fill='%2314181c' d='M10 9h12v11H10zM27 9h12v11H27zM44 9q10 1 14 11H44z'/%3E%3C/svg%3E")}
+.three{grid-template-columns:repeat(3,1fr);gap:0 2.6rem;padding:4.5rem var(--in) 5rem;margin-top:5rem;background:linear-gradient(transparent calc(4.5rem + 244px),#f2c200 calc(4.5rem + 244px),#f2c200 calc(4.5rem + 258px),transparent calc(4.5rem + 258px)),var(--wall)}
+.three .stop{padding-top:0}.three .post{margin-bottom:100px}
+.three .stop:before,.two .stop:before{content:"";position:absolute;left:0;width:44px;height:44px;border-radius:50%;background:#fff;border:9px solid #14181c;box-shadow:0 0 0 4px #fff;z-index:1}
+.three .stop:before{top:229px}
+.two{grid-template-columns:1fr 1fr;gap:0 5rem}
+.deep .stop{padding:3.5rem 0 4rem 5.5rem}
+.deep .stop:before{top:3.3rem;left:7px}.deep .stop:after{content:"";position:absolute;left:0;top:1.6rem;bottom:0;width:58px;border-radius:29px 29px 0 0;background:linear-gradient(90deg,transparent 22px,#f2c200 22px,#f2c200 36px,transparent 36px),var(--tube)}
+.dusk .two{padding-top:6.5rem;position:relative}.dusk .stop{padding-top:5rem}.dusk .stop:before{top:0}
+.dusk .stop:after{content:"";position:absolute;top:15px;height:14px;background:#f2c200;left:0;right:-5rem}
+.dusk .stop:first-child:after{left:-50vw}.dusk .stop:last-child:after{right:auto;width:0}
+}
+@media (min-width:1160px){
+.coaches{display:grid;grid-template-columns:repeat(5,1fr);gap:0 10px}
+.coaches li{border-radius:16px 16px 6px 6px;padding:14px 14px 34px;border:0;background:linear-gradient(transparent calc(100% - 34px),#a8126b calc(100% - 34px),#a8126b calc(100% - 14px),var(--cd) calc(100% - 14px)),var(--card)}
+.coaches li:last-child{border-radius:16px 74px 10px 6px}
+.coaches div{padding:1rem .2rem 1.2rem;font-size:.96rem;line-height:1.5}
+.cwin{border-radius:14px}.coaches li:last-child .cwin{border-radius:14px 60px 14px 14px}
+}
+@media (max-width:1159.9px){
+.coaches{max-width:44rem;margin:0 auto;background:linear-gradient(90deg,transparent calc(50% - 28px),#14181c calc(50% - 28px),#14181c calc(50% - 16px),var(--cd) calc(50% - 16px),var(--cd) calc(50% + 16px),#14181c calc(50% + 16px),#14181c calc(50% + 28px),transparent calc(50% + 28px))}
+.coaches li{border-radius:22px;margin-bottom:22px;box-shadow:inset 0 -14px 0 #a8126b;padding-bottom:12px;background:linear-gradient(#0e6b73 128px,var(--card) 128px)}
+.coaches li:last-child{margin-bottom:0}
+.cwin{height:128px;width:252px;margin:0 auto;overflow:visible}
+.coaches li:first-child{border-top-left-radius:64px;border-top-right-radius:64px}
+.ride{padding-bottom:2.5rem}.rails{display:none}
+}
+@media (max-width:999.9px){
+/* the address first, then the picture */
+main{display:flex;flex-direction:column}.hero{display:contents}
+.hero>.scene{order:1;margin:0;height:300px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 50%,var(--sky3) 80%)}
+.ask,.ride,.deep,.dusk{order:2}
+.lede{max-width:none;padding:.95rem var(--in) .8rem;background:var(--sky1)}.lede p{max-width:44rem;font-size:1.06rem;line-height:1.4;margin-top:.8rem}
+.lede .note{display:block;font-size:.94rem;background:none;padding:0;margin-top:.6rem}
+.word{width:min(100%,14rem)}
+.contact{min-height:0}.contact .in{padding-top:1rem;padding-bottom:2.4rem}.contact h2{font-size:2.1rem;margin-bottom:.5rem}.mail{margin:.7rem 0 1rem}
+.ask{padding-top:3.6rem}
+.map:before{content:"";position:absolute;left:8px;top:22px;bottom:-3rem;width:14px;background:#f2c200;border-radius:7px}
+.map a{padding:.6rem 0 .6rem 3.1rem;min-height:44px;display:flex;align-items:center}
+.map a:after{left:2px;top:50%;width:26px;height:26px;margin-top:-13px;border-width:5px}
+.three{padding:3.4rem var(--in) 0;margin-top:3rem}.two{padding-top:3.4rem}
+.three .stop,.two .stop{padding:0 0 3.4rem 3.1rem}
+.three .stop:before,.two .stop:before{content:"";position:absolute;left:8px;top:-3.4rem;bottom:0;width:14px;background:#f2c200}
+.stop h3{position:relative}.stop h3:before{content:"";position:absolute;left:-3.1rem;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #14181c;box-shadow:0 0 0 3px #fff;top:0}
+.post{margin-bottom:1.2rem;height:auto;aspect-ratio:36/19}
+.deep .stop:first-child:before{top:-5rem}
+.dusk .stop:last-child:before{bottom:auto;height:4rem}
+}
+@media (max-width:1179.9px){.roof{display:none}}
+@media (max-width:699.9px){.inter{display:none}}
+@media (min-width:700px) and (max-width:999.9px){.contact .in>*{max-width:46vw}.l1{display:none}}
+/* the train on the board waits at the stop you last opened */
+.ask:has(#fill:target){--at:1}.ask:has(#qr:target){--at:2}main:has(#permissions:target){--at:3}main:has(#wrong:target){--at:4}main:has(#delete:target){--at:5}main:has(#iphones:target){--at:6}main:has(#official:target){--at:7}
+@media (prefers-reduced-motion:no-preference){
+.arr{animation:arr 2.8s cubic-bezier(.08,.62,.2,1) both}@keyframes arr{from{transform:translateX(-1700px)}}
+@supports (animation-timeline:view()){
+.und{animation:run linear both;animation-timeline:view()}@keyframes run{from{transform:translateX(-900px)}to{transform:translateX(500px)}}
+.dep{animation:dep linear both;animation-timeline:view()}@keyframes dep{from{transform:translateX(-700px)}70%,to{transform:none}}
+}}
+@media (max-width:359.9px){header a{padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map:after{transition:none}}
+@media (forced-colors:active){.word path{fill:CanvasText}.map a:after,.stop:before,.stop:after{border-color:CanvasText}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
+<svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#0E6B73"/><path fill="#fff" d="M470 150h86v725h-86z"/><path fill="#F2C200" d="M875 388v86H430L181 731l-61-61 282-282z"/><path fill="#A8126B" d="M845 220l60 61-624 624-61-61z"/><circle cx="512" cy="430" r="103" fill="#fff" stroke="#14181C" stroke-width="34"/></svg>
 <nav aria-label="Pages">
 <ul>
 <li><a href="./" aria-current="page">Support</a></li>
@@ -40,45 +191,114 @@ footer{padding-bottom:2.5rem;margin-top:2.5rem;color:var(--muted)}
 </nav>
 </header>
 <main id="main">
-<h1>Sawaari</h1>
+<div class="hero">
+<svg class="roof" viewBox="0 0 700 760" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path class="rf" d="M700 0H40L120 26H700z"/><path class="rf" d="M560 26h34v734h-34z"/><path class="rl" d="M594 26h12v734h-12z"/><path class="rf" d="M560 210C540 120 470 60 330 26h34C480 52 540 92 560 140zM606 210C620 130 650 70 700 40V26h-34C630 52 612 92 606 140z"/><path class="y" d="M120 26H700v7H142z"/><path class="rl" d="M255 33v44h3v-44z"/><path class="rf" d="M233 92q0-16 23.5-16t23.5 16z"/><circle class="lp" cx="256.5" cy="93" r="7"/><path class="bm" d="M237 96h39l52 150h-143z"/><path class="rl" d="M445 33v44h3v-44z"/><path class="rf" d="M423 92q0-16 23.5-16t23.5 16z"/><circle class="lp" cx="446.5" cy="93" r="7"/><path class="bm" d="M427 96h39l52 150h-143z"/><circle cx="351" cy="120" r="40" fill="#fff" stroke="#14181C" stroke-width="7"/><path class="rl" d="M348 33h6v46h-6z"/><path d="M351 120V96M351 120l17 10" stroke="#14181C" stroke-width="6" stroke-linecap="round"/><path d="M351 88v5M351 147v5M319 120h5M378 120h5" stroke="#A8126B" stroke-width="4"/></svg>
+<div class="lede">
+<h1><span class="vh">Sawaari</span><svg class="word" viewBox="20 42 1746 370" aria-hidden="true"><path fill="#fff" d="M126 338q24 0 34-8q10-8 10-18q0-10-8-16q-8-6-22-10l-22-8q-28-10-51-21q-22-11-35-29q-12-18-12-47q0-43 33-68q33-25 91-25q30 0 52 5q22 5 36 17q12 11 12 28q0 13-6 22q-6 10-14 16q-11-6-30-12q-18-5-40-5q-22 0-33 6q-11 7-11 16q0 7 7 12q7 5 19 9l27 8q47 16 73 39q24 24 24 64q0 43-33 69q-34 27-99 27q-30 0-54-7q-25-6-40-19q-14-13-14-31q0-15 8-25q9-11 19-16q14 11 34 19q21 8 45 8zM398 346q8 0 18-2q10-2 16-4v-40l-36 2q-14 2-24 6q-8 6-8 16q0 10 7 16q8 6 27 6zM394 150q54 0 87 22q33 22 33 69v112q0 13-8 21q-7 8-17 14q-16 10-39 15q-23 5-52 5q-53 0-85-20q-31-20-31-62q0-34 20-52q21-19 64-24l65-6v-4q0-14-13-21q-12-6-36-6q-19 0-37 4q-19 4-33 10q-6-5-11-14q-5-9-5-19q0-24 26-34q14-6 34-8q20-2 38-2zM732 264q-5 22-12 48q-8 24-14 46q-6 22-10 34q-6 6-19 9q-12 4-29 4q-20 0-35-6q-15-5-20-16q-5-10-10-28q-5-19-11-42q-6-24-12-50q-5-25-10-50q-4-24-7-43q7-8 19-13q12-5 26-5q17 0 28 8q12 8 14 26q5 38 8 64q4 24 6 40q2 15 4 24q1 8 2 13h2q2-11 8-34q6-23 13-52q7-29 15-59q10-6 20-9q10-3 24-3q17 0 30 6q12 5 16 16q8 30 14 56q8 28 13 48q5 20 7 31h2q6-39 11-80q5-42 10-85q18-10 39-10q18 0 29 8q11 7 11 26q0 8-2 23q-2 16-6 36q-4 20-10 42q-5 22-10 43q-6 20-10 36q-5 16-8 26q-7 6-22 9q-14 4-31 4q-42 0-49-21q-4-12-11-32q-7-20-13-43q-6-23-10-45zM1049 346q9 0 19-2q10-2 15-4v-40l-36 2q-14 2-23 6q-9 6-9 16q0 10 8 16q7 6 26 6zM1045 150q55 0 87 22q33 22 33 69v112q0 13-7 21q-8 8-18 14q-16 10-38 15q-24 5-53 5q-53 0-84-20q-32-20-32-62q0-34 21-52q20-19 63-24l65-6v-4q0-14-12-21q-13-6-37-6q-19 0-37 4q-18 4-32 10q-7-5-12-14q-4-9-4-19q0-24 26-34q14-6 34-8q20-2 37-2zM1313 346q9 0 19-2q10-2 15-4v-40l-36 2q-14 2-23 6q-9 6-9 16q0 10 8 16q7 6 26 6zM1309 150q55 0 87 22q33 22 33 69v112q0 13-7 21q-8 8-18 14q-16 10-38 15q-24 5-53 5q-53 0-84-20q-32-20-32-62q0-34 21-52q20-19 63-24l65-6v-4q0-14-12-21q-13-6-37-6q-19 0-37 4q-18 4-32 10q-7-5-12-14q-4-9-4-19q0-24 26-34q14-6 34-8q20-2 37-2zM1558 228v58h-85v-70q0-15 8-26q7-10 20-18q17-11 41-16q24-6 48-6q55 0 55 38q0 10-3 17q-2 8-6 13q-4 0-12-1q-6-1-15-1q-13 0-27 4q-14 2-24 8zM1473 268h85v132q-6 1-16 2q-10 2-22 2q-24 0-36-8q-11-9-11-32zM1668 90q0-20 14-32q12-14 33-14q21 0 33 14q14 12 14 32q0 18-14 31q-12 13-33 13q-21 0-33-13q-14-13-14-31zM1672 268h86v132q-6 1-16 2q-10 2-22 2q-25 0-36-8q-12-9-12-32zM1758 312h-86v-152q6-1 16-2q10-2 22-2q26 0 36 8q12 8 12 32z"/></svg></h1>
 <p>Sawaari is an iPhone app that plans trips on the Delhi NCR metro and keeps your tickets and metro cards on your iPhone. It works offline, needs no account and shows no ads.</p>
 <p class="note">Sawaari is independent and not affiliated with DMRC, NCRTC or any metro operator.</p>
+</div>
+<svg class="scene" viewBox="0 0 1600 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><g id="ch"><rect class="x" x="-13" y="-4" width="26" height="4"/><path class="w" d="M-11.2-4V-18H-8.8V-4ZM-4.7-4V-18H-2.3V-4ZM2.3-4V-18H4.7V-4ZM8.8-4V-18H11.2V-4Z"/><rect class="x" x="-14" y="-21" width="28" height="4"/><path class="w" d="M-10-21C-13.5-28.1-7.5-33.2 0-38C7.5-33.2 13.5-28.1 10-21Z"/><path class="x" d="M2.5-21C6-28.1 3.5-33.2 0-38C7.5-33.2 13.5-28.1 10-21Z"/><path class="y" d="M-1.5-35L0-42.1L1.5-35Z"/></g><g id="qm"><path class="r" d="M-30 0L-24.9-96H24.9L30 0Z"/><path class="d" d="M10.5 0L8.7-96H24.9L30 0Z"/><path class="ln" d="M-18.6 0L-15.4-96M-7.5 0L-6.2-96M3 0L2.5-96"/><path class="d" d="M-29.9-101H29.9L24.9-92H-24.9Z"/><path class="r" d="M-22.9-96L-19-170H19L22.9-96Z"/><path class="d" d="M8-96L6.7-170H19L22.9-96Z"/><path class="ln" d="M-14.2-96L-11.8-170M-5.7-96L-4.8-170M2.3-96L1.9-170"/><path class="d" d="M-24-175H24L19-166H-19Z"/><path class="r" d="M-17.5-170L-14.5-226H14.5L17.5-170Z"/><path class="d" d="M6.1-170L5.1-226H14.5L17.5-170Z"/><path class="ln" d="M-10.8-170L-9-226M-4.4-170L-3.6-226M1.7-170L1.5-226"/><path class="d" d="M-19.5-231H19.5L14.5-222H-14.5Z"/><path class="w" d="M-13.4-226L-11.1-266H11.1L13.4-226Z"/><path class="x" d="M4.7-226L3.9-266H11.1L13.4-226Z"/><path class="ln" d="M-8.3-226L-6.9-266M-3.3-226L-2.8-266M1.3-226L1.1-266"/><path class="d" d="M-16.1-271H16.1L11.1-262H-11.1Z"/><path class="r" d="M-10.2-266L-8.5-292H8.5L10.2-266Z"/><path class="d" d="M3.6-266L3-292H8.5L10.2-266Z"/><path class="ln" d="M-6.3-266L-5.2-292M-2.5-266L-2.1-292M1-266L.8-292"/><path class="d" d="M-13.5-297H13.5L8.5-288H-8.5Z"/><path class="w" d="M-5.5-297C-7.4-305.4-4.1-311.4 0-317C4.1-311.4 7.4-305.4 5.5-297Z"/><path class="x" d="M1.4-297C3.3-305.4 1.9-311.4 0-317C4.1-311.4 7.4-305.4 5.5-297Z"/><path class="y" d="M-1.5-314L0-321.8L1.5-314Z"/></g><g id="lt"><path class="w" d="M-134 0C-134-28-129.6-47.6-120.6-56C-111.6-47.6-74-28-74 0Z"/><path class="x" d="M-98 0C-92-28-114.6-47.6-120.6-56C-111.6-47.6-74-28-74 0Z"/><path class="w" d="M74 0C74-28 111.6-47.6 120.6-56C129.6-47.6 134-28 134 0Z"/><path class="x" d="M110 0C116-28 126.6-47.6 120.6-56C129.6-47.6 134-28 134 0Z"/><path class="w" d="M-108 0C-108-46-96-78.2-85.8-92C-75.6-78.2-40-46-40 0Z"/><path class="x" d="M-67.2 0C-60.4-46-79-78.2-85.8-92C-75.6-78.2-40-46-40 0Z"/><path class="w" d="M40 0C40-46 75.6-78.2 85.8-92C96-78.2 108-46 108 0Z"/><path class="x" d="M80.8 0C87.6-46 92.6-78.2 85.8-92C96-78.2 108-46 108 0Z"/><path class="w" d="M-74 0C-74-58-56.6-98.6-46.4-116C-36.2-98.6-6-58-6 0Z"/><path class="x" d="M-33.2 0C-26.4-58-39.6-98.6-46.4-116C-36.2-98.6-6-58-6 0Z"/><path class="w" d="M6 0C6-58 36.2-98.6 46.4-116C56.6-98.6 74-58 74 0Z"/><path class="x" d="M46.8 0C53.6-58 53.2-98.6 46.4-116C56.6-98.6 74-58 74 0Z"/><path class="w" d="M-120 0C-120-23-110-39.1-99.8-46C-89.6-39.1-52-23-52 0Z"/><path class="x" d="M-79.2 0C-72.4-23-93-39.1-99.8-46C-89.6-39.1-52-23-52 0Z"/><path class="w" d="M52 0C52-23 89.6-39.1 99.8-46C110-39.1 120-23 120 0Z"/><path class="x" d="M92.8 0C99.6-23 106.6-39.1 99.8-46C110-39.1 120-23 120 0Z"/><path class="w" d="M-36 0C-36-66-10.8-112.2 0-132C10.8-112.2 36-66 36 0Z"/><path class="x" d="M7.2 0C14.4-66 7.2-112.2 0-132C10.8-112.2 36-66 36 0Z"/><path class="w" d="M-88 0C-88-31-69.4-52.7-58-62C-46.6-52.7-12-31-12 0Z"/><path class="x" d="M-42.4 0C-34.8-31-50.4-52.7-58-62C-46.6-52.7-12-31-12 0Z"/><path class="w" d="M12 0C12-31 46.6-52.7 58-62C69.4-52.7 88-31 88 0Z"/><path class="x" d="M57.6 0C65.2-31 65.6-52.7 58-62C69.4-52.7 88-31 88 0Z"/><path class="w" d="M-38 0C-38-33-11.4-56.1 0-66C11.4-56.1 38-33 38 0Z"/><path class="x" d="M7.6 0C15.2-33 7.6-56.1 0-66C11.4-56.1 38-33 38 0Z"/></g><g id="tb"><rect class="r" x="-150" y="-64" width="300" height="64"/><path class="x" d="M-150-64h300v6h-300z"/><path class="k" d="M-141 0V-24.4Q-141-35.7-130-42Q-119-35.7-119-24.4V0ZM-111 0V-24.4Q-111-35.7-100-42Q-89-35.7-89-24.4V0ZM89 0V-24.4Q89-35.7 100-42Q111-35.7 111-24.4V0ZM119 0V-24.4Q119-35.7 130-42Q141-35.7 141-24.4V0Z"/><rect class="r" x="-48" y="-96" width="96" height="96"/><path class="w" d="M-30 0V-47.6Q-30-69.7 0-82Q30-69.7 30-47.6V0Z"/><path class="k" d="M-23 0V-40.6Q-23-59.5 0-70Q23-59.5 23-40.6V0Z"/><rect class="x" x="-34" y="-114" width="68" height="18"/><path class="w" d="M-42-114C-56.7-148.4-31.5-173 0-196C31.5-173 56.7-148.4 42-114Z"/><path class="x" d="M10.5-114C25.2-148.4 14.7-173 0-196C31.5-173 56.7-148.4 42-114Z"/><path class="y" d="M-1.5-193L0-215.7L1.5-193Z"/><use href="#ch" x="-82" y="-64"/><use href="#ch" x="82" y="-64"/></g><g id="tr"><path class="k" d="M-2 0V-28h5V0z"/><path class="g" d="M-20-16C-26-32-12-42-4-38C0-52 16-48 16-36C28-34 24-16 16-14C6-6-12-6-20-16Z"/></g><g id="cc"><rect class="cd" x="40" y="0" width="80" height="12" rx="5"/><path class="co" d="M0 20Q0 10 10 10H234Q244 10 244 20V168Q244 176 236 176H8Q0 176 0 168Z"/><path class="y" d="M0 124h244v28h-244z"/><path class="cd" d="M0 152h244q-2 24-22 24H8q-8 0-8-8z"/><rect class="gl" x="12" y="34" width="62" height="66" rx="11"/><rect class="gl" x="134" y="34" width="62" height="66" rx="11"/><rect class="cd" x="80" y="32" width="46" height="130"/><path class="dw" d="M85 40h15v52h-15zM106 40h15v52h-15z"/><rect class="cd" x="199" y="32" width="46" height="130"/><path class="dw" d="M204 40h15v52h-15zM225 40h15v52h-15z"/></g><path id="qrc" class="ink" fill-rule="evenodd" d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM12 0h7v7h-7zM13 1v5h5v-5zM14 2h3v3h-3zM0 12h7v7h-7zM1 13v5h5v-5zM2 14h3v3h-3zM8 0h2v3h-2zM9 4h2v2h-2zM8 7h1v3h3v1h-4zM0 8h3v1h-3zM4 9h3v2h-2v-1h-1zM13 8h2v2h3v1h-5zM17 8h2v1h-2zM8 13h2v2h2v2h-2v2h-2zM12 13h3v1h2v-1h2v3h-3v1h-2v-2h-2zM12 18h2v1h-2zM16 17h3v2h-2v-1h-1z"/><g id="sky"><g class="hz"><use href="#lt" transform="translate(380 270) scale(.8)"/><use href="#qm" transform="translate(850 270) scale(.55)"/><use href="#tb" x="1310" y="270"/><path d="M690 270v-92h34v-22h30v114zM780 270v-70h40v70zM900 270v-120h26v40h30v80zM1070 270v-96h22v96zM1540 270v-120h30v30h34v90z"/></g><use href="#tr" transform="translate(360 272) scale(1.3)"/><use href="#tr" transform="translate(400 272) scale(1.7)"/><use href="#tr" transform="translate(800 272) scale(1.5)"/><use href="#tr" transform="translate(860 272) scale(1.2)"/><use href="#tr" transform="translate(1090 272) scale(1.1)"/><use href="#tr" transform="translate(1290 272) scale(1.4)"/><use href="#tr" x="1335" y="272"/><use href="#tr" transform="translate(1580 272) scale(1.3)"/><rect class="r" x="410" y="196" width="380" height="74"/><path class="r" d="M410 197v-8q7-9 14 0v8zM429 197v-8q7-9 14 0v8zM448 197v-8q7-9 14 0v8zM467 197v-8q7-9 14 0v8zM486 197v-8q7-9 14 0v8zM505 197v-8q7-9 14 0v8zM524 197v-8q7-9 14 0v8zM543 197v-8q7-9 14 0v8zM562 197v-8q7-9 14 0v8zM581 197v-8q7-9 14 0v8zM600 197v-8q7-9 14 0v8zM619 197v-8q7-9 14 0v8zM638 197v-8q7-9 14 0v8zM657 197v-8q7-9 14 0v8zM676 197v-8q7-9 14 0v8zM695 197v-8q7-9 14 0v8zM714 197v-8q7-9 14 0v8zM733 197v-8q7-9 14 0v8zM752 197v-8q7-9 14 0v8zM771 197v-8q7-9 14 0v8z"/><path class="x" d="M410 208h380v5h-380z"/><path class="k" d="M427 270V246.8Q427 236 435 230Q443 236 443 246.8V270ZM457 270V246.8Q457 236 465 230Q473 236 473 246.8V270ZM487 270V246.8Q487 236 495 230Q503 236 503 246.8V270ZM697 270V246.8Q697 236 705 230Q713 236 713 246.8V270ZM727 270V246.8Q727 236 735 230Q743 236 743 246.8V270ZM757 270V246.8Q757 236 765 230Q773 236 773 246.8V270Z"/><rect class="r" x="538" y="142" width="124" height="128"/><rect class="d" x="630" y="142" width="32" height="128"/><rect class="x" x="534" y="138" width="132" height="7"/><path class="w" d="M562 270V209.7Q562 181.6 600 166Q638 181.6 638 209.7V270Z"/><path class="k" d="M571 270V219Q571 195.2 600 182Q629 195.2 629 219V270Z"/><path class="r" d="M504 270L507 132h34l3 138z"/><path class="d" d="M530 270V132h11l3 138z"/><use href="#ch" x="524" y="132"/><path class="r" d="M656 270L659 132h34l3 138z"/><path class="d" d="M682 270V132h11l3 138z"/><use href="#ch" x="676" y="132"/><path class="w" d="M553 138q-3-8 5-14q8 6 5 14zM569 138q-3-8 5-14q8 6 5 14zM585 138q-3-8 5-14q8 6 5 14zM601 138q-3-8 5-14q8 6 5 14zM617 138q-3-8 5-14q8 6 5 14zM633 138q-3-8 5-14q8 6 5 14z"/><use href="#qm" transform="translate(1010 270) scale(.8)"/><rect class="s" x="1104" y="120" width="172" height="150"/><rect class="t" x="1238" y="120" width="38" height="150"/><rect class="t" x="1098" y="112" width="184" height="10"/><rect class="s" x="1118" y="92" width="144" height="20"/><rect class="t" x="1230" y="92" width="32" height="20"/><rect class="t" x="1138" y="80" width="104" height="12"/><rect class="t" x="1104" y="162" width="172" height="5"/><path class="k" d="M1154 270V195.8Q1154 161.2 1190 142Q1226 161.2 1226 195.8V270Z"/><path class="k" d="M1115 248V223.6Q1115 212.3 1124 206Q1133 212.3 1133 223.6V248ZM1247 248V223.6Q1247 212.3 1256 206Q1265 212.3 1265 223.6V248Z"/><use href="#lt" transform="translate(1436 270) scale(.95)"/><use href="#tb" x="170" y="270"/></g><g id="trn"><use href="#cc" x="-220" y="0"/><use href="#cc" x="32" y="0"/><use href="#cc" x="284" y="0"/><use href="#cc" x="536" y="0"/><use href="#cc" x="788" y="0"/><use href="#cc" x="1040" y="0"/><circle cx="72" cy="72" r="12" fill="#C68A5E"/><path d="M54 100q0-18 18-18t18 18z" fill="#B8472F"/><path class="ink" d="M59 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="444" cy="72" r="12" fill="#9A6240"/><path d="M426 100q0-18 18-18t18 18z" fill="#F6E7C4"/><path class="ink" d="M431 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="578" cy="72" r="12" fill="#E0AC82"/><path d="M560 100q0-18 18-18t18 18z" fill="#2E8FA6"/><path class="ink" d="M565 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="702" cy="72" r="12" fill="#9A6240"/><path d="M684 100q0-18 18-18t18 18z" fill="#A8126B"/><path class="ink" d="M689 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="832" cy="72" r="12" fill="#C68A5E"/><path d="M814 100q0-18 18-18t18 18z" fill="#F6E7C4"/><path class="ink" d="M819 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="1080" cy="72" r="12" fill="#9A6240"/><path d="M1062 100q0-18 18-18t18 18z" fill="#2E8FA6"/><path class="ink" d="M1067 72a13 13 0 0 1 26 0q-13-8-26 0z"/><circle cx="1206" cy="72" r="12" fill="#E0AC82"/><path d="M1188 100q0-18 18-18t18 18z" fill="#B8472F"/><path class="ink" d="M1193 72a13 13 0 0 1 26 0q-13-8-26 0z"/><rect class="cd" x="1332" y="0" width="80" height="12" rx="5"/><path class="co" d="M1292 20Q1292 10 1302 10H1462C1514 12 1546 62 1550 128Q1552 176 1528 176H1300Q1292 176 1292 168Z"/><path class="y" d="M1292 124h257v28h-257z"/><path class="cd" d="M1292 152h258q-2 24-22 24H1300q-8 0-8-8z"/><rect class="gl" x="1304" y="30" width="112" height="82" rx="12"/><rect class="cd" x="1424" y="32" width="46" height="130"/><path class="dw" d="M1429 40h15v52h-15zM1450 40h15v52h-15z"/><path class="dw" d="M1484 34C1512 42 1530 72 1535 106H1484Z"/><clipPath id="cw"><rect x="1304" y="30" width="112" height="82" rx="12"/></clipPath><g clip-path="url(#cw)"><g transform="translate(1312 27)"><g fill="none" stroke="#6e4050" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M62.6 85.6c26.6 5.5 31.2-19.4 20.2-31.8" stroke-width="10.1"/><path d="M62.6 85.6c26.6 5.5 31.2-19.4 20.2-31.8" stroke="#fff8f3" stroke-width="5.7"/><path d="M86.7 53.8c0 2.2-1.8 3.9-3.9 3.9c-2.1 0-3.9-1.7-3.9-3.9c0-2.1 1.8-3.8 3.9-3.8c2.1 0 3.9 1.7 3.9 3.8z" fill="#ffccb0" stroke-width="1.8"/><path d="M37.3 82.3c0 4.1-4.4 7.4-9.7 7.4c-5.3 0-9.7-3.3-9.7-7.4c0-4 4.4-7.3 9.7-7.3c5.3 0 9.7 3.3 9.7 7.3z" fill="#fff8f3"/><path d="M74.1 82.3c0 4.1-4.4 7.4-9.7 7.4c-5.3 0-9.7-3.3-9.7-7.4c0-4 4.4-7.3 9.7-7.3c5.3 0 9.7 3.3 9.7 7.3z" fill="#fff8f3"/><path d="M30.1 88.5c0 1.5-2.6 2.8-5.7 2.8c-3.2 0-5.7-1.3-5.7-2.8c0-1.5 2.5-2.8 5.7-2.8c3.1 0 5.7 1.3 5.7 2.8z" fill="#fff8f3" stroke-width="2"/><path d="M73.3 88.5c0 1.5-2.5 2.8-5.7 2.8c-3.1 0-5.7-1.3-5.7-2.8c0-1.5 2.6-2.8 5.7-2.8c3.2 0 5.7 1.3 5.7 2.8z" fill="#fff8f3" stroke-width="2"/><path d="M46 51.5c11.5 0 20.7 11.7 20.7 23.7c0 9.9-9.3 14-20.7 14c-11.4 0-20.7-4.1-20.7-14c0-12 9.2-23.7 20.7-23.7z" fill="#fff8f3"/><path d="M57 76.8c0 5.6-4.9 10.1-11 10.1c-6.1 0-11-4.5-11-10.1c0-5.6 4.9-10.1 11-10.1c6.1 0 11 4.5 11 10.1z" fill="#ffffff" fill-opacity=".32" stroke="none"/><path d="M39.6 80l-1.4 8.1" stroke-width="13.2"/><path d="M39.6 80l-1.4 8.1" stroke="#fff8f3" stroke-width="8.7"/><path d="M44.1 88.1c0 2.1-2.7 3.7-5.9 3.7c-3.3 0-5.9-1.6-5.9-3.7c0-2 2.6-3.6 5.9-3.6c3.2 0 5.9 1.6 5.9 3.6z" fill="#fffbf8"/><path d="M36.3 89.2l0 2.6" stroke-width="1.1" stroke-opacity=".7"/><path d="M40 89.2l0 2.6" stroke-width="1.1" stroke-opacity=".7"/><path d="M52.4 80l1.4 8.1" stroke-width="13.2"/><path d="M52.4 80l1.4 8.1" stroke="#fff8f3" stroke-width="8.7"/><path d="M59.7 88.1c0 2.1-2.6 3.7-5.9 3.7c-3.2 0-5.9-1.6-5.9-3.7c0-2 2.7-3.6 5.9-3.6c3.3 0 5.9 1.6 5.9 3.6z" fill="#fffbf8"/><path d="M52 89.2l0 2.6" stroke-width="1.1" stroke-opacity=".7"/><path d="M55.7 89.2l0 2.6" stroke-width="1.1" stroke-opacity=".7"/><path d="M31.7 60.3q14.3 5.9 28.6 0" stroke-width="4.6"/><path d="M31.7 60.3q14.3 5.9 28.6 0" stroke="#f0769b" stroke-width="3.1"/><path d="M49.1 64.9c0 1.7-1.4 3.1-3.1 3.1c-1.7 0-3.1-1.4-3.1-3.1c0-1.8 1.4-3.2 3.1-3.2c1.7 0 3.1 1.4 3.1 3.2z" fill="#8cc5d3" stroke-width="1.1"/><path d="M20.5 32q2.4-14.8 3.5-21.5q.9-5.4 4.3-2.6q5.1 4.2 13.6 11.2z" fill="#f9b89f" stroke="none"/><path d="M71.5 32q-2.4-14.8-3.5-21.5q-.9-5.4-4.3-2.6q-5.1 4.2-13.6 11.2z" fill="#faeae8" stroke="none"/><path d="M24.1 26.4q1.2-9.2 1.8-13.3q.4-3.4 2.5-1.5q3 2.7 8.1 7.3z" fill="#fcbecf" stroke="none"/><path d="M67.9 26.4q-1.2-9.2-1.8-13.3q-.4-3.4-2.5-1.5q-3 2.7-8.1 7.3z" fill="#fcbecf" stroke="none"/><path d="M20.5 32q2.4-14.8 3.5-21.5q.9-5.4 4.3-2.6q5.1 4.2 13.6 11.2z" stroke-width="1.9"/><path d="M71.5 32q-2.4-14.8-3.5-21.5q-.9-5.4-4.3-2.6q-5.1 4.2-13.6 11.2z" stroke-width="1.9"/><path d="M18.8 40.9c-1.4-16.4 11.5-24.9 27.2-24.9c15.7 0 28.6 8.5 27.2 24.9c0 13.6-12.9 19.3-27.2 19.3c-14.3 0-27.2-5.7-27.2-19.3z" fill="#fff8f3" stroke="none"/><path d="M41.1 21.9c.9 2.6-1.9 5.9-6.3 7.5c-4.5 1.7-8.8 .9-9.7-1.6c-1-2.6 1.9-5.9 6.3-7.6c4.4-1.6 8.7-.8 9.7 1.7z" fill="#fcc2a8" stroke="none"/><path d="M42.9 18l-.9 3.4" stroke="#f3a48f" stroke-width="1.2" stroke-opacity=".55"/><path d="M46 18l0 4.5" stroke="#f3a48f" stroke-width="1.2" stroke-opacity=".55"/><path d="M49.1 18l.9 3.4" stroke="#f3a48f" stroke-width="1.2" stroke-opacity=".55"/><path d="M18.8 40.9c-1.4-16.4 11.5-24.9 27.2-24.9c15.7 0 28.6 8.5 27.2 24.9c0 13.6-12.9 19.3-27.2 19.3c-14.3 0-27.2-5.7-27.2-19.3z" stroke-width="1.9"/><path d="M33.4 47.3c0 3.4-2.7 6.1-6.1 6.1c-3.4 0-6.2-2.7-6.2-6.1c0-3.4 2.8-6.1 6.2-6.1c3.4 0 6.1 2.7 6.1 6.1z" fill="#ff8ead" fill-opacity=".21" stroke="none"/><path d="M30.1 45.8c0 .4-.6 .8-1.5 .8c-.8 0-1.5-.4-1.5-.8c0-.5 .7-.9 1.5-.9c.9 0 1.5 .4 1.5 .9z" fill="#ffffff" fill-opacity=".75" stroke="none"/><path d="M70.8 47.3c0 3.4-2.7 6.1-6.1 6.1c-3.4 0-6.1-2.7-6.1-6.1c0-3.4 2.7-6.1 6.1-6.1c3.4 0 6.1 2.7 6.1 6.1z" fill="#ff8ead" fill-opacity=".21" stroke="none"/><path d="M67.6 45.8c0 .4-.7 .8-1.5 .8c-.8 0-1.5-.4-1.5-.8c0-.5 .7-.9 1.5-.9c.8 0 1.5 .4 1.5 .9z" fill="#ffffff" fill-opacity=".75" stroke="none"/><path d="M40.4 39.1c0 2.9-1.9 5.2-4.3 5.2c-2.3 0-4.2-2.3-4.2-5.2c0-2.8 1.9-5.1 4.2-5.1c2.4 0 4.3 2.3 4.3 5.1z" fill="#371e2d" stroke="none"/><path d="M39.1 37.4c0 .9-.8 1.7-1.7 1.7c-.9 0-1.7-.8-1.7-1.7c0-.9 .8-1.7 1.7-1.7c.9 0 1.7 .8 1.7 1.7z" fill="#ffffff" stroke="none"/><path d="M35.2 41.3c0 .4-.3 .7-.7 .7c-.4 0-.7-.3-.7-.7c0-.4 .3-.7 .7-.7c.4 0 .7 .3 .7 .7z" fill="#ffffff" fill-opacity=".85" stroke="none"/><path d="M60.1 39.1c0 2.9-1.9 5.2-4.2 5.2c-2.4 0-4.3-2.3-4.3-5.2c0-2.8 1.9-5.1 4.3-5.1c2.3 0 4.2 2.3 4.2 5.1z" fill="#371e2d" stroke="none"/><path d="M58.8 37.4c0 .9-.7 1.7-1.7 1.7c-.9 0-1.6-.8-1.6-1.7c0-.9 .7-1.7 1.6-1.7c1 0 1.7 .8 1.7 1.7z" fill="#ffffff" stroke="none"/><path d="M55 41.3c0 .4-.3 .7-.7 .7c-.4 0-.8-.3-.8-.7c0-.4 .4-.7 .8-.7c.4 0 .7 .3 .7 .7z" fill="#ffffff" fill-opacity=".85" stroke="none"/><path d="M43.1 44.1q2.9-1.1 5.8 0q-.2 1.7-2.9 2.9q-2.7-1.2-2.9-2.9" fill="#ee85a3" stroke="none"/><path d="M45.9 44.4c0 .3-.4 .5-.9 .5c-.5 0-1-.2-1-.5c0-.3 .5-.6 1-.6c.5 0 .9 .3 .9 .6z" fill="#ffffff" fill-opacity=".8" stroke="none"/><path d="M46 46.8q-1.7 3.2-4.1 1.2M46 46.8q1.7 3.2 4.1 1.2" stroke-width="1.5"/></g></g></g></g></defs>
+<g class="st"><circle cx="90" cy="60" r="1.6"/><circle cx="260" cy="30" r="2"/><circle cx="420" cy="90" r="1.4"/><circle cx="610" cy="40" r="2"/><circle cx="740" cy="100" r="1.5"/><circle cx="890" cy="24" r="2"/><circle cx="1110" cy="60" r="1.5"/><circle cx="1290" cy="20" r="2"/><circle cx="1500" cy="70" r="1.6"/><circle cx="1560" cy="24" r="1.4"/></g><circle class="sun h1" cx="1250" cy="196" r="250"/><circle class="sun h2" cx="1250" cy="196" r="184"/><circle class="sun" cx="1250" cy="196" r="122"/>
+<use href="#sky"/><rect class="g" x="0" y="262" width="1600" height="160"/>
+<g transform="translate(1090 40) scale(.9)"><path class="y" d="M0-22L18 2-4 24-20-2z"/><path class="m" d="M0-22L18 2-2 0z"/><path class="kt" d="M-4 24C6 44-18 52-8 72S-14 96-24 104"/></g><g transform="translate(1490 66) scale(.7)"><path class="m" d="M0-22L18 2-4 24-20-2z"/><path class="y" d="M0-22L18 2-2 0z"/><path class="kt" d="M-4 24C6 44-18 52-8 72S-14 96-24 104"/></g>
+<g class="arr"><use href="#trn" y="238"/></g>
+<rect class="pf" x="0" y="410" width="1600" height="110"/><rect class="pe" x="0" y="410" width="1600" height="7"/><rect class="y" x="0" y="429" width="1600" height="15"/><path class="dots" d="M6 436.500H1600"/>
+<path class="jt" d="M0 470H1600M0 498H1600M160 444L90 520M480 444L440 520M800 444V520M1120 444L1160 520M1440 444L1510 520"/>
+<ellipse class="sh" cx="1167" cy="506" rx="62" ry="7"/><g transform="translate(1100 378) scale(1.42)"><g fill="none" stroke="#6b4427" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M27.6 73.6c-18.4 3.7-22.1-20.2-12-27.6" stroke-width="11.1"/><path d="M27.6 73.6c-18.4 3.7-22.1-20.2-12-27.6" stroke="#efb871" stroke-width="7.8"/><path d="M19.8 46c0 2.3-1.9 4.1-4.2 4.1c-2.3 0-4.1-1.8-4.1-4.1c0-2.3 1.8-4.1 4.1-4.1c2.3 0 4.2 1.8 4.2 4.1z" fill="#fff3e0" stroke="none"/><path d="M45.1 73.6c0 6.6-5.4 12-12 12c-6.6 0-11.9-5.4-11.9-12c0-6.6 5.3-12 11.9-12c6.6 0 12 5.4 12 12z" fill="#e2a762"/><path d="M35.4 86c0 1.8-3.1 3.2-6.9 3.2c-3.8 0-6.9-1.4-6.9-3.2c0-1.8 3.1-3.2 6.9-3.2c3.8 0 6.9 1.4 6.9 3.2z" fill="#fff3e0"/><path d="M47.8 42.3c16.4 0 20.3 12.7 20.3 26.2c0 12.7-9.1 18-20.3 18c-11.1 0-20.2-5.3-20.2-18c0-13.5 3.8-26.2 20.2-26.2z" fill="#efb871"/><path d="M64.9 60.7c0 7.1-3.5 12.9-7.9 12.9c-4.3 0-7.8-5.8-7.8-12.9c0-7.1 3.5-12.9 7.8-12.9c4.4 0 7.9 5.8 7.9 12.9z" fill="#fae8ce" stroke="none"/><path d="M62.6 75.4l1.8 10.6" stroke-width="12.1"/><path d="M62.6 75.4l1.8 10.6" stroke="#d59654" stroke-width="8.7"/><path d="M52.4 75.4l1 10.6" stroke-width="13"/><path d="M52.4 75.4l1 10.6" stroke="#efb871" stroke-width="9.7"/><path d="M70.8 86.5c0 1.8-2.4 3.2-5.5 3.2c-3 0-5.5-1.4-5.5-3.2c0-1.8 2.5-3.2 5.5-3.2c3.1 0 5.5 1.4 5.5 3.2z" fill="#fff3e0"/><path d="M63.9 85.1l0 1.8" stroke-width="1" stroke-opacity=".5"/><path d="M66.7 85.1l0 1.8" stroke-width="1" stroke-opacity=".5"/><path d="M59.8 86.5c0 1.8-2.5 3.2-5.5 3.2c-3.1 0-5.5-1.4-5.5-3.2c0-1.8 2.4-3.2 5.5-3.2c3 0 5.5 1.4 5.5 3.2z" fill="#fff3e0"/><path d="M52.9 85.1l0 1.8" stroke-width="1" stroke-opacity=".5"/><path d="M55.7 85.1l0 1.8" stroke-width="1" stroke-opacity=".5"/><path d="M40.1 9.1c-9.1 5.5-11.2 20.5-1.3 23.8c9.8 3.2 17.1-10.1 13.1-19.9q-4.8-5.2-11.8-3.9z" fill="#c58041"/><path d="M70.5 13c-4 9.8 3.3 23.1 13.1 19.9c9.8-3.3 7.7-18.3-1.4-23.8q-6.9-1.3-11.7 3.9z" fill="#c58041"/><path d="M61.2 5.2c17.3 0 21 10 21 21.2c0 11.6-9.5 16.5-21 16.5c-11.6 0-21-4.9-21-16.5c0-11.2 3.6-21.2 21-21.2z" fill="#efb871" stroke="none"/><path d="M62.3 10.6c1.7 0 3.2 5.5 3.2 10.8c0 2.7-1.4 3.9-3.2 3.9c-1.8 0-3.2-1.2-3.2-3.9c0-5.3 1.4-10.8 3.2-10.8z" fill="#fff3e0" fill-opacity=".35" stroke="none"/><path d="M61.2 5.2c17.3 0 21 10 21 21.2c0 11.6-9.5 16.5-21 16.5c-11.6 0-21-4.9-21-16.5c0-11.2 3.6-21.2 21-21.2z"/><path d="M52.4 31.3c0 1.8-2 3.2-4.6 3.2c-2.5 0-4.6-1.4-4.6-3.2c0-1.8 2.1-3.2 4.6-3.2c2.6 0 4.6 1.4 4.6 3.2z" fill="#f98b7f" fill-opacity=".17" stroke="none"/><path d="M81 31.3c0 1.8-2.1 3.2-4.6 3.2c-2.6 0-4.6-1.4-4.6-3.2c0-1.8 2-3.2 4.6-3.2c2.5 0 4.6 1.4 4.6 3.2z" fill="#f98b7f" fill-opacity=".17" stroke="none"/><path d="M70.8 32.2c0 3-3.5 5.5-7.8 5.5c-4.3 0-7.8-2.5-7.8-5.5c0-3.1 3.5-5.5 7.8-5.5c4.3 0 7.8 2.4 7.8 5.5z" fill="#fae8ce" stroke-width="1" stroke-opacity=".35"/><path d="M57.4 22.5c0 2.8-1.9 5.1-4.3 5.1c-2.4 0-4.3-2.3-4.3-5.1c0-2.7 1.9-5 4.3-5c2.4 0 4.3 2.3 4.3 5z" fill="#2a1a10" stroke="none"/><path d="M53.7 20.7c0 1-.8 1.8-1.8 1.8c-1 0-1.8-.8-1.8-1.8c0-1 .8-1.8 1.8-1.8c1 0 1.8 .8 1.8 1.8z" fill="#ffffff" stroke="none"/><path d="M55.5 24.6c0 .4-.4 .7-.8 .7c-.4 0-.7-.3-.7-.7c0-.4 .3-.8 .7-.8c.4 0 .8 .4 .8 .8z" fill="#ffffff" fill-opacity=".85" stroke="none"/><path d="M74.5 22.5c0 2.8-1.9 5.1-4.3 5.1c-2.4 0-4.3-2.3-4.3-5.1c0-2.7 1.9-5 4.3-5c2.4 0 4.3 2.3 4.3 5z" fill="#2a1a10" stroke="none"/><path d="M70.8 20.7c0 1-.8 1.8-1.8 1.8c-1 0-1.8-.8-1.8-1.8c0-1 .8-1.8 1.8-1.8c1 0 1.8 .8 1.8 1.8z" fill="#ffffff" stroke="none"/><path d="M72.6 24.6c0 .4-.4 .7-.8 .7c-.4 0-.7-.3-.7-.7c0-.4 .3-.8 .7-.8c.4 0 .8 .4 .8 .8z" fill="#ffffff" fill-opacity=".85" stroke="none"/><path d="M60.1 28.9q2.9-2 5.9 0q.2 2-3 3.1q-3.1-1.1-2.9-3.1z" fill="#4d3a2d" stroke="none"/><path d="M63 28.9c0 .3-.4 .5-.9 .5c-.5 0-.9-.2-.9-.5c0-.3 .4-.6 .9-.6c.5 0 .9 .3 .9 .6z" fill="#ffffff" fill-opacity=".8" stroke="none"/><path d="M63 32q-1.1 2.8-3.1 1.1M63 32q1.1 2.8 3.2 1.1" stroke-width="1.5"/></g></g>
+</svg>
+</div>
 
-<h2>Contact</h2>
-<p>For a question, a bug, a wrong fare or a wrong train time, write to <a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work+sawaari@gmail.com</a>. Please say which iPhone and iOS version you use and what you were doing. Do not send ticket QR codes or card numbers.</p>
+<section class="contact" aria-labelledby="contact">
+<svg class="inter" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+<path class="l3" d="M900-300V940"/><path class="l2" d="M1500-300L900 300"/><path class="l1" d="M2400 300H900L260 940"/>
+<circle cx="900" cy="300" r="128" class="hub"/>
+<g transform="translate(900 306)"><path fill="#F2C200" d="M-66-42h132v88h-132z"/><path fill="#D9A900" d="M-66 46L-12 0h24L66 46z"/><path fill="#FFD94A" d="M-66-42L0 14 66-42z"/><path fill="none" stroke="#14181C" stroke-width="7" stroke-linejoin="round" d="M-66-42h132v88h-132zL0 14 66-42"/><circle cy="12" r="13" fill="#A8126B"/></g>
+<g transform="translate(832 23) scale(1.55)"><g fill="none" stroke="#dc9628" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M41.4 81l0 9.2"/><path d="M39.1 90.6l6.9 0" stroke-width="2.4"/><path d="M51.5 81l0 9.2"/><path d="M49.2 90.6l6.9 0" stroke-width="2.4"/><path d="M27.6 68.1l-23.9-7.4q-3.7 9.2 2.7 14.7z" fill="#2a1e1a" stroke="#f4e7cf" stroke-width="2" stroke-opacity=".95"/><path d="M68.1 67.2c0 9.6-10.7 17.4-23.9 17.4c-13.3 0-24-7.8-24-17.4c0-9.7 10.7-17.5 24-17.5c13.2 0 23.9 7.8 23.9 17.5z" fill="#925c3b" stroke="none"/><path d="M32.7 76.6l6.6-3.3M49.5 62.3l9.5-4.8M40 73.8l7-3.5M54.3 69.9l7.6-3.8M40 76.5l8-4M33 79.7l8.7-4.3M42.7 81.2l6.8-3.4M47.4 68.3l8.5-4.3M43.7 64.3l8.8-4.4M41.7 73.3l8-4M26.8 66.7l8.7-4.3M27.1 72l5.4-2.6M28.5 74l5.6-2.7M37.8 66.7l7.5-3.7M50.4 60.7l7-3.4M28.4 64.7l6.3-3.2M38.5 63.7l7.6-3.8M27.6 76.7l7.1-3.6" stroke="#eab494" stroke-width="1.5" stroke-opacity=".35"/><path d="M34.6 51.9q3.9-1.8 8.5-1.5q4.6 .2 9.2 .9q4.5 .8 8.2 3q3.7 2.2 4.8 5.6q1.1 3.3 2.2 6.7q1 3.4-1 6.5q-1.9 3.2-5.4 5.4q-3.5 2.2-7.5 3.7q-4 1.4-8.6 1.7q-4.5 .4-8.8-.9q-4.2-1.3-7.4-3.6q-3.2-2.4-5.2-5.3q-2-3-2.2-6.3q-.1-3.3 .9-6.6q1-3.3 4.7-5.4q3.7-2.1 7.6-3.9" stroke="#f4e7cf" stroke-width="2.2" stroke-opacity=".95"/><path d="M32.8 60.8q2.4-.8 5.3-.9q2.8 0 5.5 .5q2.8 .5 4.7 1.7q1.9 1.2 2.9 2.7q.9 1.4 1.6 3q.7 1.6-.3 3.2q-1.1 1.5-3.2 2.6q-2.1 1.2-4.7 1.9q-2.5 .7-5.4 .8q-2.9 .1-5.5-.5q-2.7-.7-4.4-1.9q-1.7-1.2-3.3-2.6q-1.5-1.3-1.9-2.9q-.4-1.6 1-3.1q1.3-1.5 3.2-2.6q2-1.1 4.5-1.9" fill="#2a1e1a" fill-opacity=".9" stroke="none"/><path d="M29.7 71l2.4-1.2M42.4 67l3.3-1.7M38 70l3-1.5M38.3 73.9l4.2-2.1M42.6 71.5l2.3-1.1M36.5 71.5l2.6-1.3M39.5 64.1l2.7-1.4" stroke="#4f3a31" stroke-width="1.3" stroke-opacity=".6"/><path d="M26.6 68.2q.8-.3 1.7-.2q.9 0 1.6 .4q.7 .3 1.5 .6q.8 .2 1.1 .7q.3 .5 .4 1q0 .6-.1 1.1q-.2 .6-.8 1q-.7 .4-1.6 .7q-.8 .2-1.7 .1q-.9-.1-1.7-.2q-.9-.1-1.6-.5q-.6-.4-.8-.9q-.3-.5-.4-1.1q0-.5 .4-.9q.5-.5 .9-1q.3-.5 1.1-.8" fill="#f9f3e9" stroke="none"/><path d="M32.8 60.8q2.4-.8 5.3-.9q2.8 0 5.5 .5q2.8 .5 4.7 1.7q1.9 1.2 2.9 2.7q.9 1.4 1.6 3q.7 1.6-.3 3.2q-1.1 1.5-3.2 2.6q-2.1 1.2-4.7 1.9q-2.5 .7-5.4 .8q-2.9 .1-5.5-.5q-2.7-.7-4.4-1.9q-1.7-1.2-3.3-2.6q-1.5-1.3-1.9-2.9q-.4-1.6 1-3.1q1.3-1.5 3.2-2.6q2-1.1 4.5-1.9" stroke="#f4e7cf" stroke-width="1.7" stroke-opacity=".95"/><path d="M53 29.1q-2.9-1.7-5.8-5.2M57.5 26.8q-1.7-1.7-4.5-6.9M62.1 26.8q.5-1.7-2.3-6.3" stroke="#2a1e1a"/><path d="M74.1 42.2c0 8.8-7.4 16-16.6 16c-9.1 0-16.5-7.2-16.5-16c0-8.8 7.4-16 16.5-16c9.2 0 16.6 7.2 16.6 16z" fill="#3c2c25" stroke="none"/><path d="M49.4 40.9l6.4-3.2M52.2 48l5.3-2.6M54.8 43.7l5.7-2.9M47.9 41.8l6.1-3.1M58.1 44.5l7.2-3.5M46 45l7.2-3.6M49.1 39.8l4.3-2.2M47.5 37.3l4.8-2.4M49.4 41.8l6.2-3.1M48.7 50.5l6.8-3.4M53.6 37.1l4.8-2.4M52.5 43.5l4-2M47 40.4l5.9-2.9M57.2 42.4l6.9-3.4" stroke="#786558" stroke-width=".9" stroke-opacity=".5"/><path d="M50.8 28q2.8-1.5 6-1.5q3.3 0 6.3 1q3.1 1 5.4 3.2q2.3 2.2 3.6 5q1.4 2.8 1.5 5.9q0 3-1.1 5.9q-1 2.9-3.2 5.3q-2.1 2.3-4.9 3.8q-2.9 1.4-6.2 1.6q-3.3 .2-6.3-1.1q-3.1-1.2-5.3-3.4q-2.3-2.2-3.5-5.1q-1.2-2.8-1.7-5.9q-.6-3.1 .9-5.8q1.5-2.8 3.6-5.1q2.1-2.3 4.9-3.8" stroke="#f4e7cf" stroke-width="1.7" stroke-opacity=".95"/><path d="M71.2 44.2l12.6 .6q-6.9 3.1-13.2 3.1z" fill="#e9aa35" stroke="#a77224" stroke-width=".8"/><path d="M70.1 36.8q10.2-.3 16.5 4.8l-15.4 2.3z" fill="#e9aa35" stroke="#a77224" stroke-width=".8"/><path d="M55.2 40.5q2.9-7.4 10.3-7.4q6.8 4 2.6 10.2q-8.3 2.3-12.9-2.8" fill="#f6bf43" stroke="none"/><path d="M66.5 38.5c0 1.5-1.1 2.7-2.4 2.7c-1.4 0-2.5-1.2-2.5-2.7c0-1.5 1.1-2.7 2.5-2.7c1.3 0 2.4 1.2 2.4 2.7z" fill="#2a1e1a" stroke="none"/><path d="M65.9 37.5c0 .5-.4 .9-1 .9c-.5 0-.9-.4-.9-.9c0-.5 .4-.9 .9-.9c.6 0 1 .4 1 .9z" fill="#f4e7cf" stroke="none"/><path d="M60.9 47.1q.5-.1 1.1-.2q.5 0 1.2 0q.7 0 1.2 .2q.5 .3 .6 .6q.2 .3 .1 .7q-.1 .3-.2 .6q-.1 .4-.6 .5q-.5 .2-1 .4q-.5 .2-1.1 .2q-.6 0-1.2 0q-.6-.1-.9-.4q-.3-.3-.8-.6q-.4-.2-.5-.6q-.1-.3 .4-.6q.4-.3 .8-.5q.4-.2 .9-.3" fill="#f3939c" fill-opacity=".7" stroke="none"/></g></g></svg>
+<div class="in">
+<h2 id="contact">Contact</h2>
+<p>For a question, a bug, a wrong fare or a wrong train time, write to <span class="mail"><a href="mailto:vikrantchaudhary.work+sawaari@gmail.com">vikrantchaudhary.work<wbr>+sawaari<wbr>@gmail.com</a>.</span> Please say which iPhone and iOS version you use and what you were doing. Do not send ticket QR codes or card numbers.</p>
 <p>What Sawaari keeps, what leaves your iPhone and how to delete it is on the <a href="privacy.html">privacy policy</a> page. Sawaari has no server and holds no data about you, so there is nothing to look up or delete on our side; if you want to raise a concern under India's Digital Personal Data Protection Act 2023, write to the same address.</p>
+</div>
+</section>
 
-<h2>Questions</h2>
-
+<section class="ask" aria-labelledby="questions">
+<div class="board in">
+<h2 id="questions">Questions</h2>
+<nav class="map" data-map aria-label="Questions on this page">
+<ol>
+<li><a href="#sell">Does Sawaari sell tickets?</a></li>
+<li><a href="#fill">The ticket website did not fill in my details.</a></li>
+<li><a href="#qr">The app cannot find my ticket's QR code.</a></li>
+<li><a href="#permissions">Why does Sawaari ask for my location, motion, Photos, NFC or Face ID?</a></li>
+<li><a href="#wrong">A fare, a station or a train time is wrong.</a></li>
+<li><a href="#delete">How do I delete my data?</a></li>
+<li><a href="#iphones">Which iPhones does it run on, and in which languages?</a></li>
+<li><a href="#official">Is this the official DMRC app?</a></li>
+</ol>
+</nav>
+</div>
+<div class="three">
+<div class="stop" id="sell"><svg class="post by" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="wh" d="M40 74h120v116H40z"/><path class="te" d="M52 104h96v44H52z"/><path class="m" d="M34 40h132l10 34H24z"/><path class="wh" d="M56 40h22l-3 34H50zM100 40h22l4 34h-26zM144 40h22l10 34h-26z"/><path class="m" d="M24 74h152q0 14-12.5 14t-12.5-14q0 14-12.5 14t-12.5-14q0 14-12.5 14t-12.5-14q0 14-12.5 14t-12.5-14q0 14-12.5 14t-12.5-14q0 14-12.5 14T24 74z"/><path class="ink" d="M34 148h132v12H34z"/><circle cx="100" cy="122" r="13" fill="#C68A5E"/><path class="y" d="M78 148q2-16 22-16t22 16z"/><path class="ink" d="M87 120a13 13 0 0 1 26 0q-13-7-26 0z"/><path d="M176 128C206 100 214 104 236 98" fill="none" stroke="#14181C" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/><rect class="ink" x="246" y="24" width="84" height="190" rx="16"/><rect class="te" x="253" y="31" width="70" height="170" rx="10"/><rect class="wh" x="262" y="62" width="52" height="88" rx="7"/><use href="#qrc" transform="translate(268.5 69) scale(2.05)"/><path class="m" d="M269 118h38v5h-38zM269 129h24v5h-24z"/></svg>
 <h3>Does Sawaari sell tickets?</h3>
 <p>No. Sawaari takes no payments and has no in-app purchase. You buy a ticket on the seller's own website or in its app. Sawaari can open the seller for you, and it can find the ticket's QR code afterwards so that you have it in one place: from the page you bought on, from a screenshot, from a file, or from a pasted code.</p>
-
+</div>
+<div class="stop" id="fill"><svg class="post br" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect class="wh" x="74" y="16" width="212" height="200" rx="16"/><path class="te" d="M94 38h54v7H94z"/><rect class="ln2" x="94" y="52" width="172" height="24" rx="6"/><path class="ink" d="M104 61h70v6h-70z"/><path class="te" d="M94 86h40v7H94z"/><rect class="ln2" x="94" y="100" width="172" height="24" rx="6"/><path class="ink" d="M104 109h104v6H104z"/><rect class="y" x="94" y="140" width="172" height="34" rx="17"/><path class="ink" d="M144 154h72v7h-72z"/><circle class="ring" cx="228" cy="160" r="15"/><path d="M222 158q0-7 6-7t6 7v20l12 3q8 3 6 13l-3 16h-22l-15-26q-3-7 3-8 4 0 7 5z" fill="#C68A5E" stroke="#14181C" stroke-width="3" stroke-linejoin="round"/><rect class="ink" x="26" y="120" width="34" height="28" rx="5"/><path d="M33 120v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#14181C" stroke-width="5"/><circle class="y" cx="43" cy="133" r="4"/></svg>
 <h3>The ticket website did not fill in my details.</h3>
 <p>Nothing is filled until you tap <strong>Fill my details</strong> (or <strong>Fill UPI ID</strong> on a payment page). A tap fills only the empty boxes that the page itself marks as name, mobile or email, and never a card number, CVV, expiry, OTP, PIN or password box. A site that does not mark its boxes gets nothing, and you type them yourself. You choose the stations on the seller's site. Your details are optional: you add them under Settings, Tickets, Your details for ticket websites.</p>
-
+</div>
+<div class="stop" id="qr"><svg class="post bt" viewBox="0 0 360 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect class="ink" x="118" y="14" width="124" height="210" rx="22"/><rect class="wh" x="126" y="22" width="108" height="190" rx="15"/><use href="#qrc" transform="translate(141 50) scale(4.1)"/><path d="M92 66V40q0-10 10-10h14M268 66V40q0-10-10-10h-14M92 122v26q0 10 10 10h14M268 122v26q0 10-10 10h-14" fill="none" stroke="#F2C200" stroke-width="8" stroke-linecap="round"/><rect class="m" x="84" y="90" width="192" height="6" rx="3"/></svg>
 <h3>The app cannot find my ticket's QR code.</h3>
 <p>Use a screenshot that shows the whole QR code. In Tickets, tap <strong>+</strong>, then <strong>Add from screenshot</strong>, or paste the ticket code. Inside a seller's page, tap <strong>Find QR</strong> while the code is on screen.</p>
+</div>
+</div>
+</section>
 
-<h3>Why does Sawaari ask for my location, motion, Photos, NFC or Face ID?</h3>
-<ul>
-<li><strong>Location</strong> (only while you use the app): to show the stations near you and, during a trip you start, to follow your train and alert you before your change and your stop. Sawaari never sends your location anywhere. A trip uses location in the background only while it runs, and iOS shows its location indicator.</li>
-<li><strong>Motion</strong>: during a trip you start, to notice that you are on a moving train, where there is no GPS. The readings stay on your iPhone.</li>
-<li><strong>Photos</strong>: only if you turn on Get tickets from screenshots. Sawaari then looks at images saved after you tap a ticket seller, to find the QR code, on your iPhone. Adding a ticket from the photo picker needs no permission.</li>
-<li><strong>NFC</strong>: only when you tap Read the card's chip, to read the chip ID of a Delhi Metro card. Nothing is written to the card. It needs an iPhone with NFC.</li>
-<li><strong>Face ID</strong>: only if you turn on Lock tickets with Face ID.</li>
+<section class="ride" id="permissions" aria-labelledby="why">
+<div class="in">
+<h3 id="why">Why does Sawaari ask for my location, motion, Photos, NFC or Face ID?</h3>
+<ul class="coaches">
+<li><svg class="cwin" viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-240 84C40 84 50 40 100 40S170 70 230 30L460 4M30-10V60L96 122M150 122V84l80-50" class="st1"/><path class="m" d="M110 96C84 66 84 52 84 44a26 26 0 0 1 52 0c0 8 0 22-26 52z"/><circle class="wh" cx="110" cy="44" r="10"/></svg><div><strong>Location</strong> (only while you use the app): to show the stations near you and, during a trip you start, to follow your train and alert you before your change and your stop. Sawaari never sends your location anywhere. A trip uses location in the background only while it runs, and iOS shows its location indicator.</div></li>
+<li><svg class="cwin" viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-240 62h276l12-26 18 54 18-70 18 60 14-30 10 12h78" class="st1 stY"/><circle class="m" cx="204" cy="62" r="8"/><circle class="wh" cx="204" cy="62" r="3"/></svg><div><strong>Motion</strong>: during a trip you start, to notice that you are on a moving train, where there is no GPS. The readings stay on your iPhone.</div></li>
+<li><svg class="cwin" viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-9 90 60)"><rect class="wh" x="48" y="24" width="84" height="66" rx="6"/><rect class="br" x="55" y="31" width="70" height="44"/></g><g transform="rotate(7 130 60)"><rect class="wh" x="92" y="20" width="84" height="72" rx="6"/><rect class="sk2" x="99" y="27" width="70" height="48"/><circle class="y" cx="150" cy="42" r="8"/><path class="g" d="M99 75l22-26 16 16 12-10 20 20z"/></g></svg><div><strong>Photos</strong>: only if you turn on Get tickets from screenshots. Sawaari then looks at images saved after you tap a ticket seller, to find the QR code, on your iPhone. Adding a ticket from the photo picker needs no permission.</div></li>
+<li><svg class="cwin" viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-8 90 60)"><rect class="y" x="34" y="32" width="104" height="64" rx="9"/><path class="m" d="M34 46h104v12H34z"/><rect class="wh" x="46" y="68" width="20" height="16" rx="3"/></g><path d="M156 38a30 30 0 0 1 0 38M170 26a48 48 0 0 1 0 62M184 14a66 66 0 0 1 0 86" class="st1"/></svg><div><strong>NFC</strong>: only when you tap Read the card's chip, to read the chip ID of a Delhi Metro card. Nothing is written to the card. It needs an iPhone with NFC.</div></li>
+<li><svg class="cwin" viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M74 36V24q0-8 8-8h12M146 36V24q0-8-8-8h-12M74 76v12q0 8 8 8h12M146 76v12q0 8-8 8h-12" class="st1 stY"/><circle class="wh" cx="110" cy="56" r="27"/><circle class="ink" cx="101" cy="51" r="3.5"/><circle class="ink" cx="119" cy="51" r="3.5"/><path d="M99 64q11 10 22 0" fill="none" stroke="#14181C" stroke-width="4" stroke-linecap="round"/></svg><div><strong>Face ID</strong>: only if you turn on Lock tickets with Face ID.</div></li>
 </ul>
+</div>
+<svg class="rails" viewBox="0 0 1600 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path stroke-width="26" stroke-linecap="round" stroke-dasharray="0 107" d="M50 13H1600"/><path class="hb" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 107" d="M50 13H1600"/><path class="rr" stroke-width="8" d="M0 30H1600"/><path class="rr" stroke-width="12" stroke-dasharray="34 26" d="M0 42H1600"/></svg>
+</section>
 
+<div class="deep">
+<svg class="strata" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="e0" d="M0 0H1440V34C1200 60 1010 12 760 30S260 58 0 26z"/><path class="eg" d="M0 24C260 56 510 46 760 28S1200 58 1440 32v14C1200 72 1010 24 760 42S260 70 0 38z"/></svg>
+<div class="in two">
+<div class="stop" id="wrong">
 <h3>A fare, a station or a train time is wrong.</h3>
 <p>Write to the address above with the two stations, the time, and what you saw at the station. The data in the app comes from public information, and some fares are estimates. Settings, Data, Update metro data fetches the latest data when there is any.</p>
-
+</div>
+<div class="stop" id="delete">
 <h3>How do I delete my data?</h3>
 <p>Settings, Privacy, <strong>Erase all Sawaari data</strong> removes your tickets, cards, saved places, details, website logins, downloaded metro data and station details from your iPhone. <strong>Sign out of ticket websites</strong> removes only the ticket websites' logins. Deleting the app removes the rest. If you turned on sync, delete the file Sawaari Sync.json in the iCloud Drive folder you chose.</p>
+</div>
+</div>
+<svg class="tunnel" viewBox="0 0 1600 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="tb" x="0" y="0" width="1600" height="210"/><path class="rim" d="M0 0H1600V10H0zM0 200H1600V210H0z"/><path class="lit" d="M60 10v14h30v-14zM220 10v14h30v-14zM380 10v14h30v-14zM540 10v14h30v-14zM700 10v14h30v-14zM860 10v14h30v-14zM1020 10v14h30v-14zM1180 10v14h30v-14zM1340 10v14h30v-14zM1500 10v14h30v-14z"/><rect class="cd" x="0" y="192" width="1600" height="8"/><g class="und"><use href="#trn" x="20" y="24"/></g></svg>
+</div>
 
+<div class="dusk">
+<div class="in two">
+<div class="stop" id="iphones">
 <h3>Which iPhones does it run on, and in which languages?</h3>
 <p>iPhone, iOS 18 or later. Sawaari is available in English and Hindi.</p>
-
+</div>
+<div class="stop" id="official">
 <h3>Is this the official DMRC app?</h3>
 <p>No. Sawaari is independent and not affiliated with DMRC, NCRTC or any metro operator. For their own services, use their official channels. Follow station signs and staff.</p>
+</div>
+</div>
+<svg class="scene last" viewBox="0 0 1600 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="sun h1" cx="870" cy="236" r="250"/><circle class="sun h2" cx="870" cy="236" r="184"/><circle class="sun" cx="870" cy="236" r="122"/>
+<use href="#sky" y="40"/><rect class="g" x="0" y="308" width="1600" height="212"/><rect class="pf" x="0" y="366" width="1600" height="26"/><rect class="pe" x="0" y="386" width="1600" height="7"/><path class="pf" d="M70 393h64l-14 26v101h-36v-101zM320 393h64l-14 26v101h-36v-101zM570 393h64l-14 26v101h-36v-101zM820 393h64l-14 26v101h-36v-101zM1070 393h64l-14 26v101h-36v-101zM1320 393h64l-14 26v101h-36v-101zM1570 393h64l-14 26v101h-36v-101z"/>
+<g class="dep"><g transform="translate(330 246) scale(.6)"><use href="#trn"/></g></g><path class="y" d="M1500 330h14v36h-14zM1486 330h42v12h-42z"/><g transform="translate(1330 96) scale(.8)"><path class="y" d="M0-22L18 2-4 24-20-2z"/><path class="m" d="M0-22L18 2-2 0z"/><path class="kt" d="M-4 24C6 44-18 52-8 72S-14 96-24 104"/></g></svg>
+</div>
 </main>
 <footer>
 <p>Made by Vikrant Chaudhary. <a href="privacy.html">Privacy policy</a></p>
